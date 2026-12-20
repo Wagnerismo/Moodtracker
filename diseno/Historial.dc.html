@@ -48,49 +48,48 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 
 <div style="position: absolute; inset: 0; padding: 116px 24px 140px; display: flex; flex-direction: column; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">ÚLTIMOS 90 DÍAS</span>
+<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">{{ monthSub }}</span>
 <h1 style="font-size: 34px; font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: -0.01em">Historial</h1>
 </div>
-<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
-<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 24px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 20px; font-weight: 600; line-height: 1.25">Aquí aparecerán tus días.</span>
-<span style="font-size: 15px; color: var(--muted); line-height: 1.45">Cada registro queda guardado en esta lista. Puedes editarlo cuando quieras.</span>
-<a href="{{ L.Registrar }}" style="height: 50px; border-radius: 999px; background: var(--fg); color: var(--bg); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 700; margin-top: 4px">Registrar hoy</a>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<button onClick="{{ prevM }}" aria-label="Mes anterior" disabled="{{ prevOff }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{ prevOp }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4 6 9l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<span aria-live="polite" style="font-size: 20px; font-weight: 600">{{ monthName }}</span>
+<button onClick="{{ nextM }}" aria-label="Mes siguiente" disabled="{{ nextOff }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{ nextOp }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 4l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
-</sc-if>
-<sc-if value="{{ some }}" hint-placeholder-val="{{ true }}">
-<sc-for list="{{ days }}" as="d" hint-placeholder-count="4">
-<sc-if value="{{ d.has }}" hint-placeholder-val="{{ true }}">
-<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<div style="display: flex; align-items: center; justify-content: space-between">
-<span style="font-size: 18px; font-weight: 600">{{ d.day }}</span>
-<a href="{{ L.Registrar }}" onClick="{{ d.go }}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--fg)">Editar</a>
+<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 16px; display: flex; flex-direction: column; gap: 8px">
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; font-size: 12px; color: var(--muted); text-align: center">
+<sc-for list="{{ wk }}" as="w" hint-placeholder-count="7"><span>{{ w }}</span></sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat({{ d.cols }}, minmax(0, 1fr)); gap: 6px">
-<sc-for list="{{ d.stats }}" as="st" hint-placeholder-count="4">
-<div style="border-radius: 16px; background: var(--chip); padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; align-items: center">
-<span style="font-size: 20px; font-weight: 700">{{ st.v }}</span>
-<span style="font-size: 12px; color: var(--muted); white-space: nowrap">{{ st.l }}</span>
-</div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="35">
+<sc-if value="{{ c.blank }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true"></span></sc-if>
+<sc-if value="{{ c.real }}" hint-placeholder-val="{{ true }}"><button onClick="{{ c.pick }}" disabled="{{ c.future }}" aria-label="{{ c.aria }}" aria-pressed="{{ c.selStr }}" style="{{ c.style }}">{{ c.n }}</button></sc-if>
 </sc-for>
 </div>
-<sc-if value="{{ d.hasChips }}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; flex-wrap: wrap; gap: 6px">
-<sc-for list="{{ d.chips }}" as="c" hint-placeholder-count="2">
-<span style="height: 30px; padding: 0 12px; border-radius: 999px; background: var(--tagbg); color: var(--tagfg); display: flex; align-items: center; font-size: 13px; font-weight: 600; max-width: 100%; box-sizing: border-box"><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{ c }}</span></span>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 6px; font-size: 12px; color: var(--muted)">
+<span>Ánimo bajo</span>
+<span aria-hidden="true" style="flex: 1; height: 8px; border-radius: 999px; background: linear-gradient(90deg, color-mix(in srgb, var(--fg) 22%, transparent), var(--fg))"></span>
+<span>Ánimo alto</span>
+</div>
+</div>
+<span style="font-size: 14px; color: var(--muted)">{{ monthCount }}</span>
+<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 18px; font-weight: 600">{{ selLabel }}</span>
+<sc-if value="{{ selHas }}" hint-placeholder-val="{{ true }}"><a href="{{ L.Registrar }}" onClick="{{ selGo }}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--fg)">Editar</a></sc-if>
+</div>
+<sc-if value="{{ selHas }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ selChips }}" as="c" hint-placeholder-count="5">
+<span style="height: 36px; padding: 0 14px; border-radius: 999px; background: var(--tagbg); color: var(--tagfg); display: flex; align-items: center; gap: 8px; font-size: 15px; max-width: 100%; box-sizing: border-box"><sc-if value="{{ c.hasL }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 500">{{ c.l }}</span><span aria-hidden="true" style="width: 1px; height: 14px; background: currentColor; opacity: 0.4"></span></sc-if><span style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.v }}</span></span>
 </sc-for>
 </div>
 </sc-if>
+<sc-if value="{{ selEmpty }}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 15px; color: var(--muted); line-height: 1.45">Sin registro este día.</span>
+<a href="{{ L.Registrar }}" onClick="{{ selGo }}" style="height: 48px; border-radius: 999px; background: var(--fg); color: var(--bg); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 700">Registrar este día</a>
+</sc-if>
 </div>
-</sc-if>
-<sc-if value="{{ d.empty }}" hint-placeholder-val="{{ false }}">
-<div style="border-radius: 28px; border: 1px dashed rgba(255,255,255,0.16); padding: 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 18px; font-weight: 600">{{ d.day }}</span><span style="font-size: 14px; color: var(--muted)">Sin registro</span></span>
-<a href="{{ L.Registrar }}" onClick="{{ d.go }}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: none; background: var(--fg); color: var(--bg); display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 700; flex-shrink: 0">Registrar</a>
-</div>
-</sc-if>
-</sc-for>
-</sc-if>
 </div>
 <nav aria-label="Secciones" style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: var(--nav); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 18px 40px -10px var(--shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%)">
 <a href="{{ L.Registrar }}" aria-label="Registrar" style="width: 48px; height: 48px; border-radius: 999px; color: var(--fg2); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
@@ -112,19 +111,51 @@ class Component extends DCLogic {
     const __t = (this.state && this.state.tema) || this.props.tema || 'oscuro', __c = __t === 'claro' ? 'Claro' : '';
     const __L = { Registrar: 'Registro' + __c + '.dc.html', Historial: 'Historial' + __c + '.dc.html', Insights: 'Insights' + __c + '.dc.html', Ajustes: 'Ajustes' + __c + '.dc.html', Main: 'Main' + __c + '.dc.html' };
     const load = (k) => { try { return JSON.parse(window.localStorage.getItem('mt2.dia.' + k) || 'null'); } catch (e) { return null; } };
-    const demo = {};
-    const list = [['2026-12-19', 'sábado 19', 'Hoy, sábado 19 de diciembre', true], ['2026-12-18', 'viernes 18', 'Viernes 18 de diciembre'], ['2026-12-17', 'jueves 17', 'Jueves 17 de diciembre'], ['2026-12-16', 'miércoles 16', 'Miércoles 16 de diciembre']];
-    const dash = (v) => v == null || v === '' ? '—' : v;
-    const days = list.map(([key, short, label, today]) => {
-      const r = load(key) || demo[key] || null;
-      const go = () => { try { window.localStorage.setItem('mt2.editar', JSON.stringify({ key, short, label, today: !!today })); } catch (e) {} };
-      if (!r) return { day: short, has: false, empty: true, go, stats: [], chips: [], hasChips: false };
-      const h = r.noSleep ? 0 : (r.sleepNd ? null : r.hours);
-      const chips = [].concat(r.emo || [], (r.tags || []).filter((t) => t !== 'otro'), r.otroTxt ? [String(r.otroTxt).slice(0, 24)] : []).slice(0, 4);
-      const stats = [{ v: dash(r.mood), l: 'Ánimo' }, { v: dash(r.energy), l: 'Energía' }, { v: r.noSleep ? 0 : dash(r.sleep), l: h == null || r.sleep == null && !r.noSleep ? 'Sueño' : 'Sueño · ' + h + ' h' }, { v: dash(r.calm), l: 'Tensión' }].filter((x, i) => i === 0 || x.v !== '—');
-      return { day: short, has: true, empty: false, go, chips, hasChips: chips.length > 0, stats, cols: String(stats.length) };
-    });
-    return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),  days, none: days.every((d) => !d.has), some: days.some((d) => d.has) };
+    const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+    const DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    const TODAY = new Date(2026, 11, 19), off = (this.state && this.state.mOff) || 0;
+    const base = new Date(TODAY.getFullYear(), TODAY.getMonth() + off, 1), Y = base.getFullYear(), M = base.getMonth();
+    const nDays = new Date(Y, M + 1, 0).getDate(), lead = (base.getDay() + 6) % 7;
+    const key = (d) => Y + '-' + String(M + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    const isToday = (d) => off === 0 && d === TODAY.getDate();
+    let firstReg = null, count = 0;
+    for (let d = 1; d <= nDays; d++) { const r = load(key(d)); if (r && typeof r.mood === 'number') { count++; } }
+    const defSel = off === 0 ? TODAY.getDate() : (() => { for (let d = nDays; d >= 1; d--) { const r = load(key(d)); if (r && typeof r.mood === 'number') return d; } return null; })();
+    const sel = this.state && this.state.sel && this.state.sel.off === off ? this.state.sel.d : defSel;
+    const cells = [];
+    for (let i = 0; i < lead; i++) cells.push({ blank: true, real: false });
+    for (let d = 1; d <= nDays; d++) {
+      const r = load(key(d)), mood = r && typeof r.mood === 'number' ? r.mood : null, future = off === 0 && d > TODAY.getDate(), isSel = sel === d;
+      const pct = mood ? Math.round(22 + (mood - 1) * (78 / 9)) : 0;
+      const bg = mood ? 'color-mix(in srgb, var(--fg) ' + pct + '%, transparent)' : 'transparent';
+      const fg = mood ? (mood >= 6 ? 'var(--bg)' : 'var(--fg)') : 'var(--fg)';
+      const border = isSel ? '2px solid var(--fg)' : isToday(d) ? '2px solid var(--muted)' : mood ? '2px solid transparent' : '1px dashed var(--line)';
+      const dt = new Date(Y, M, d);
+      cells.push({ blank: false, real: true, n: d, future: future, selStr: isSel ? 'true' : 'false',
+        aria: DIA[dt.getDay()] + ' ' + d + (mood ? ', ánimo ' + mood + ' de 10' : future ? '' : ', sin registro'),
+        style: 'aspect-ratio: 1 / 1; min-height: 40px; border-radius: 12px; border: ' + border + '; background: ' + bg + '; color: ' + fg + '; font: 600 15px Geist, sans-serif; cursor: ' + (future ? 'default' : 'pointer') + '; opacity: ' + (future ? '0.3' : '1') + '; padding: 0; box-sizing: border-box',
+        pick: () => this.setState({ sel: { off, d } }) });
+    }
+    const sr = sel ? load(key(sel)) : null, sDt = sel ? new Date(Y, M, sel) : null;
+    const short = sel ? DIA[sDt.getDay()] + ' ' + sel : '';
+    const label = sel ? (isToday(sel) ? 'Hoy, ' : '') + (isToday(sel) ? DIA[sDt.getDay()] : DIA[sDt.getDay()].charAt(0).toUpperCase() + DIA[sDt.getDay()].slice(1)) + ' ' + sel + ' de ' + MES[M] : '';
+    const selChips = !sr ? [] : [].concat(
+      typeof sr.mood === 'number' ? [{ l: 'Ánimo', v: sr.mood + '/10', hasL: true }] : [],
+      typeof sr.energy === 'number' ? [{ l: 'Energía', v: sr.energy + '/10', hasL: true }] : [],
+      sr.noSleep ? [{ l: 'Sueño', v: 'No dormí', hasL: true }] : typeof sr.sleep === 'number' ? [{ l: 'Sueño', v: sr.sleep + '/5' + (sr.hours ? ' · ' + sr.hours + ' h' : ''), hasL: true }] : [],
+      typeof sr.calm === 'number' ? [{ l: 'Tensión', v: sr.calm + '/5', hasL: true }] : [],
+      (sr.emo || []).map((x) => ({ l: '', v: x, hasL: false })),
+      (sr.tags || []).filter((x) => x !== 'otro' && x !== 'ninguno').map((x) => ({ l: '', v: x, hasL: false })),
+      sr.tags && sr.tags.includes('otro') && sr.otroTxt ? [{ l: '', v: String(sr.otroTxt), hasL: false }] : []);
+    const selGo = () => { if (!sel) return; try { window.localStorage.setItem('mt2.editar', JSON.stringify({ key: key(sel), short, label: label.replace(/^Hoy, /, ''), today: isToday(sel) })); } catch (e) {} };
+    const minOff = -11;
+    return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),
+      monthSub: off === 0 ? 'ESTE MES' : String(Y), monthName: MES[M].charAt(0).toUpperCase() + MES[M].slice(1) + ' ' + Y,
+      prevM: () => { if (off > minOff) this.setState({ mOff: off - 1 }); }, nextM: () => { if (off < 0) this.setState({ mOff: off + 1 }); },
+      prevOff: off <= minOff, nextOff: off >= 0, prevOp: off <= minOff ? '0.35' : '1', nextOp: off >= 0 ? '0.35' : '1',
+      wk: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], cells,
+      monthCount: count === 0 ? 'Sin días registrados este mes.' : count + (count === 1 ? ' día registrado' : ' días registrados') + ' este mes.',
+      selLabel: sel ? label : 'Elige un día', selHas: !!(sr && typeof sr.mood === 'number'), selEmpty: !!sel && !(sr && typeof sr.mood === 'number'), selChips, selGo };
   }
 }
 </script>
