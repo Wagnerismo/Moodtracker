@@ -122,7 +122,7 @@ class Component extends DCLogic {
   constructor(p) { super(p); let pf = null; try { pf = JSON.parse(window.localStorage.getItem('mt2.perfil') || 'null'); } catch (e) {} this._pf = pf; this.state = { seg: false, rec: false, tema: null, city: pf && pf.city ? pf.city : null, unit: pf && pf.unit ? pf.unit : 'c', cq: '', cOpen: false }; }
   renderVals() {
     const __t = (this.state && this.state.tema) || (function(){try{var m=window.localStorage.getItem('mt.tema'),k=window.localStorage.getItem('mt.tema.k'),d=new Date(Date.now()-252e5),kk=d.toDateString()+(d.getHours()<12?'d':'n');if(k===kk&&(m==='claro'||m==='oscuro'))return m;}catch(e){}var h=new Date().getHours();return (h>=7&&h<19)?'claro':'oscuro';})(), __c = __t === 'claro' ? 'Claro' : '';
-    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=12', Historial: 'Historial' + __c + '.dc.html?v=12', Insights: 'Insights' + __c + '.dc.html?v=12', Ajustes: 'Ajustes' + __c + '.dc.html?v=12', Main: 'Main' + __c + '.dc.html?v=12' };
+    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=13', Historial: 'Historial' + __c + '.dc.html?v=13', Insights: 'Insights' + __c + '.dc.html?v=13', Ajustes: 'Ajustes' + __c + '.dc.html?v=13', Main: 'Main' + __c + '.dc.html?v=13' };
     const s = this.state;
     const t = (k, label, sub) => { const on = s[k]; return { label, sub, on: on ? 'true' : 'false',
       track: 'width: 48px; height: 28px; border-radius: 999px; flex-shrink: 0; display: flex; align-items: center; padding: 3px; box-sizing: border-box; justify-content: ' + (on ? 'flex-end; background: var(--rosap)' : 'flex-start; background: var(--track)'),
