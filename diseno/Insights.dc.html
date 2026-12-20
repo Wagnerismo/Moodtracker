@@ -38,7 +38,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fg);outline-offs
 button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 </style>
 </helmet>
-<div class="{{ themeClass }}" onMouseMove="{{ __move }}" onMouseLeave="{{ __leave }}" style="width: 390px; height: 1780px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--fg); font-family: Geist, system-ui, sans-serif; background: var(--bg)">
+<div class="{{ themeClass }}" onMouseMove="{{ __move }}" onMouseLeave="{{ __leave }}" style="width: 390px; min-height: max(844px, 100vh); height: auto; box-sizing: border-box; position: relative; overflow: hidden; color: var(--fg); font-family: Geist, system-ui, sans-serif; background: var(--bg)">
 <div aria-hidden="true" style="position: absolute; inset: -40px; pointer-events: none; transform: translate3d({{ __px }}px, {{ __py }}px, 0); transition: transform 0.8s ease-out">
 <div class="mt-b1" style="position: absolute; left: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--glow1), transparent 65%)"></div>
 <div class="mt-b2" style="position: absolute; right: -140px; top: -120px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, var(--glow2), transparent 65%)"></div>
@@ -46,11 +46,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 <div class="mt-b3" style="position: absolute; left: 60px; top: 380px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, var(--glow3), transparent 65%)"></div>
 </div>
 
-<div style="position: absolute; inset: 0; padding: 116px 24px 140px; display: flex; flex-direction: column; gap: 16px">
+<div style="position: relative; padding: 116px 24px 140px; display: flex; flex-direction: column; gap: 16px">
 <h1 style="font-size: 34px; font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: -0.01em">Análisis</h1>
 
 <div style="border-radius: 28px; padding: 22px; color: var(--fg); background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); display: flex; flex-direction: column; gap: 14px">
-<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">TUS PATRONES</span>
+<button type="button" onClick="{{ tg.pat }}" aria-expanded="{{ ex.pat }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 32px; padding: 0; margin: 0; border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer"><span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">TUS PATRONES</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted); transform: rotate({{ rot.pat }}deg); transition: transform 0.2s ease"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ op.pat }}" hint-placeholder-val="{{ true }}">
 <sc-if value="{{ hasPat }}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{ pats }}" as="pt" hint-placeholder-count="3">
 <div role="group" aria-label="{{ pt.txt }}" style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(127,127,127,0.3);">
@@ -86,31 +87,39 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 <span style="font-size: 15px; font-weight: 500; line-height: 1.4; color: var(--fg2)">Los días que haces ejercicio, tu ánimo fue 2 puntos más alto.</span>
 </div>
 </sc-if>
+</sc-if>
 </div>
 
 <div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">CONSTANCIA</span>
+<button type="button" onClick="{{ tg.con }}" aria-expanded="{{ ex.con }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 32px; padding: 0; margin: 0; border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer"><span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">CONSTANCIA</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted); transform: rotate({{ rot.con }}deg); transition: transform 0.2s ease"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ op.con }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 52px; font-weight: 700; line-height: 1">{{ nReg }}</span><span style="font-size: 16px; font-weight: 600">de los últimos 30 días ({{ pct }} %)</span></div>
 <span style="font-size: 14px; font-weight: 500">{{ streakTxt }}</span>
+</sc-if>
 </div>
 
 <div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 6px">
-<span style="font-size: 17px; font-weight: 600">Estabilidad del ánimo</span>
+<button type="button" onClick="{{ tg.est }}" aria-expanded="{{ ex.est }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 32px; padding: 0; margin: 0; border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer"><span style="font-size: 17px; font-weight: 600">Estabilidad del ánimo</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted); transform: rotate({{ rot.est }}deg); transition: transform 0.2s ease"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ op.est }}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 14px; color: var(--muted); line-height: 1.4">Disponible con 7 días registrados.</span>
+</sc-if>
 </div>
 
 <div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 12px">
-<span style="font-size: 17px; font-weight: 600">Esta semana</span>
+<button type="button" onClick="{{ tg.sem }}" aria-expanded="{{ ex.sem }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 32px; padding: 0; margin: 0; border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer"><span style="font-size: 17px; font-weight: 600">Esta semana</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted); transform: rotate({{ rot.sem }}deg); transition: transform 0.2s ease"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ op.sem }}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{ trend }}" as="t" hint-placeholder-count="3">
 <div style="display: flex; align-items: center; justify-content: space-between">
 <span style="font-size: 15px">{{ t.l }}</span>
 <span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 20px; font-weight: 700">{{ t.v }}</span><span style="font-size: 12px; color: var(--muted)">Sin comparación aún</span></span>
 </div>
 </sc-for>
+</sc-if>
 </div>
 
 <div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 14px">
-<span style="font-size: 17px; font-weight: 600">Ánimo por día</span>
+<button type="button" onClick="{{ tg.dia }}" aria-expanded="{{ ex.dia }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 32px; padding: 0; margin: 0; border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer"><span style="font-size: 17px; font-weight: 600">Ánimo por día</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted); transform: rotate({{ rot.dia }}deg); transition: transform 0.2s ease"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ op.dia }}" hint-placeholder-val="{{ false }}">
 <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 120px">
 <sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
 <div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 120px">
@@ -119,14 +128,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 </div>
 </sc-for>
 </div>
+</sc-if>
 </div>
 
 <h2 style="font-size: 26px; font-weight: 600; margin: 12px 0 0">Resumen del mes</h2>
 <sc-for list="{{ months }}" as="m" hint-placeholder-count="1">
 <div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 10px">
-<span style="font-size: 18px; font-weight: 600">{{ m }}</span>
+<button type="button" onClick="{{ tg.mes }}" aria-expanded="{{ ex.mes }}" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 32px; padding: 0; margin: 0; border: none; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer"><span style="font-size: 18px; font-weight: 600">{{ m }}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; color: var(--muted); transform: rotate({{ rot.mes }}deg); transition: transform 0.2s ease"><path d="m6 9 6 6 6-6"/></svg></button>
+<sc-if value="{{ op.mes }}" hint-placeholder-val="{{ false }}">
 <span style="font-size: 14px; color: var(--muted); line-height: 1.4">Disponible con 7 días registrados.</span>
 <button style="height: 46px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 600 15px Geist, sans-serif; cursor: pointer">Generar resumen</button>
+</sc-if>
 </div>
 </sc-for>
 </div>
@@ -168,7 +180,9 @@ class Component extends DCLogic {
     const mon = (NOW.getDay() + 6) % 7;
     const w = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((l, i) => { const n = 30 - mon + i; return [l, n >= 1 && n <= 30 && rec[n] && typeof rec[n].mood === 'number' ? rec[n].mood : 0]; });
     const MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
-    return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),  months: [MESES[NOW.getMonth()] + ' ' + NOW.getFullYear()], pats, hasPat: pats.length > 0, noPat: pats.length === 0, prog: String(Math.round(Math.min(1, md.length / 7) * 100)), progLbl: md.length + ' de 7 días', lockTitle: faltan > 0 ? 'Tu primer patrón aparece a los 7 días.' : 'Aún no hay un patrón claro.', lockSub: faltan > 0 ? (faltan === 1 ? 'Falta 1 día' : 'Faltan ' + faltan + ' días') + ' de registro. Si marcas qué influyó en tu día, aquí verás cómo se relaciona con tu ánimo.' : 'Todavía no hay diferencias claras. Cada etiqueta necesita al menos 3 días con ella y 3 sin ella.', nReg: String(regs.length), pct: String(Math.round(regs.length / 30 * 100)), streakTxt: streak + (streak === 1 ? ' seguido' : ' seguidos') + ' · pausa máx. ' + gap,
+    const __acc = { pat: true, con: false, est: false, sem: false, dia: false, mes: false }, __o = Object.assign({}, __acc, (this.state && this.state.acc) || {});
+    const tg = {}, ex = {}, op = {}, rot = {}; Object.keys(__acc).forEach((k) => { op[k] = !!__o[k]; ex[k] = __o[k] ? 'true' : 'false'; rot[k] = __o[k] ? 180 : 0; tg[k] = () => this.setState({ acc: Object.assign({}, __o, { [k]: !__o[k] }) }); });
+    return { tg, ex, op, rot, themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),  months: [MESES[NOW.getMonth()] + ' ' + NOW.getFullYear()], pats, hasPat: pats.length > 0, noPat: pats.length === 0, prog: String(Math.round(Math.min(1, md.length / 7) * 100)), progLbl: md.length + ' de 7 días', lockTitle: faltan > 0 ? 'Tu primer patrón aparece a los 7 días.' : 'Aún no hay un patrón claro.', lockSub: faltan > 0 ? (faltan === 1 ? 'Falta 1 día' : 'Faltan ' + faltan + ' días') + ' de registro. Si marcas qué influyó en tu día, aquí verás cómo se relaciona con tu ánimo.' : 'Todavía no hay diferencias claras. Cada etiqueta necesita al menos 3 días con ella y 3 sin ella.', nReg: String(regs.length), pct: String(Math.round(regs.length / 30 * 100)), streakTxt: streak + (streak === 1 ? ' seguido' : ' seguidos') + ' · pausa máx. ' + gap,
       trend: [{ l: 'Ánimo', v: avg('mood') }, { l: 'Energía', v: avg('energy') }, { l: 'Sueño', v: avg('sleep') }],
       week: w.map(([l, v]) => ({ l, h: v ? (v * 9) + 'px' : '4px', bg: v ? 'var(--accent)' : 'var(--line)' })) };
   }
