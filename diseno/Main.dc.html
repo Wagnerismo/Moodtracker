@@ -188,7 +188,7 @@ class Component extends DCLogic {
     const ok = { 2: !!nm, 3: true, 4: !!s.sexo, 5: !!s.city };
     const canNext = ok[st] !== false;
     const go = (n) => this.setState({ step: n, cOpen: false });
-    const yr = 1940 + s.y, now = new Date(2026, 11, 19);
+    const yr = 1940 + s.y, now = new Date();
     let age = now.getFullYear() - yr; if (now.getMonth() < s.m || (now.getMonth() === s.m && now.getDate() < s.d + 1)) age--;
 
     const __norm = (x) => (x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();

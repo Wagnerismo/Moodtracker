@@ -147,7 +147,7 @@ class Component extends DCLogic {
     const load = (k) => { try { return JSON.parse(window.localStorage.getItem('mt2.dia.' + k) || 'null'); } catch (e) { return null; } };
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
-    const TODAY = new Date(2026, 11, 19), off = (this.state && this.state.mOff) || 0;
+    const __n = new Date(), TODAY = new Date(__n.getFullYear(), __n.getMonth(), __n.getDate()), off = (this.state && this.state.mOff) || 0;
     const base = new Date(TODAY.getFullYear(), TODAY.getMonth() + off, 1), Y = base.getFullYear(), M = base.getMonth();
     const nDays = new Date(Y, M + 1, 0).getDate(), lead = (base.getDay() + 6) % 7;
     const key = (d) => Y + '-' + String(M + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
@@ -187,7 +187,7 @@ class Component extends DCLogic {
     const dk = (dt) => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
     const openK = this.state && this.state.openK;
     const week = Array.from({ length: 7 }, (_, i) => {
-      const dt = new Date(2026, 11, 19 - i), k = dk(dt), r = load(k), has = !!(r && typeof r.mood === 'number');
+      const dt = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() - i), k = dk(dt), r = load(k), has = !!(r && typeof r.mood === 'number');
       const dn = DIA[dt.getDay()], sh = dn + ' ' + dt.getDate(), lab = dn.charAt(0).toUpperCase() + dn.slice(1) + ' ' + dt.getDate() + ' de ' + MES[dt.getMonth()];
       const chips = !has ? [] : [].concat(
         typeof r.energy === 'number' ? [{ l: 'Energía', v: r.energy + '/10', hasL: true }] : [],
