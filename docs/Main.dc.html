@@ -6,7 +6,8 @@
 <script src="./support.js"></script>
 <meta name="viewport" content="width=390, viewport-fit=cover">
 <meta name="theme-color" content="#0E0E0F">
-<style>html,body{background:#0E0E0F;margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%}</style>
+<script id="mt-tema">(function(){var t=(function(){try{var m=window.localStorage.getItem('mt.tema');if(m==='claro'||m==='oscuro')return m;}catch(e){}var h=new Date().getHours();return (h>=7&&h<19)?'claro':'oscuro';})();var bg=t==='claro'?'#EBEBED':'#0E0E0F';document.documentElement.style.background=bg;var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',bg);})()</script>
+<style>html,body{margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%}</style>
 
 </head>
 <body>
@@ -178,7 +179,7 @@ class Component extends DCLogic {
     if (was !== 2 && this.state.step === 2) setTimeout(() => { const el = document.getElementById('mt-name'); if (el) el.focus(); }, 50);
   }
   renderVals() {
-    const __t = (this.state && this.state.tema) || this.props.tema || 'oscuro', __c = __t === 'claro' ? 'Claro' : '';
+    const __t = (this.state && this.state.tema) || (function(){try{var m=window.localStorage.getItem('mt.tema');if(m==='claro'||m==='oscuro')return m;}catch(e){}var h=new Date().getHours();return (h>=7&&h<19)?'claro':'oscuro';})(), __c = __t === 'claro' ? 'Claro' : '';
     const __L = { Registrar: 'Registro' + __c + '.dc.html', Historial: 'Historial' + __c + '.dc.html', Insights: 'Insights' + __c + '.dc.html', Ajustes: 'Ajustes' + __c + '.dc.html', Main: 'Main' + __c + '.dc.html' };
     const s = this.state, st = s.step;
     const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -213,7 +214,7 @@ class Component extends DCLogic {
     };
 
     const editing = this.editing;
-    return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),  city, editing, notEditing: !editing, sumTitle: editing ? 'Tu perfil' : 'Todo listo, ' + (nm.split(' ')[0] || ''), sumSub: editing ? 'Revisa tus datos y guarda los cambios.' : 'Eso es todo para empezar. Si quieres, completa tu fecha de nacimiento, sexo y ciudad en Ajustes.',
+    return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: (function(v){try{window.localStorage.setItem('mt.tema',v);}catch(e){}var bg=v==='claro'?'#EBEBED':'#0E0E0F';document.documentElement.style.background=bg;var mt=document.querySelector('meta[name=theme-color]');if(mt)mt.setAttribute('content',bg);return v;})(__t === 'claro' ? 'oscuro' : 'claro') }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),  city, editing, notEditing: !editing, sumTitle: editing ? 'Tu perfil' : 'Todo listo, ' + (nm.split(' ')[0] || ''), sumSub: editing ? 'Revisa tus datos y guarda los cambios.' : 'Eso es todo para empezar. Si quieres, completa tu fecha de nacimiento, sexo y ciudad en Ajustes.',
       stepLbl: editing ? 'PASO ' + String(Math.min(4, Math.max(1, st - 1))) + ' DE 4' : 'UN SOLO PASO', barN: editing ? '4' : '1',
       s0: st === 0, s1: st === 1, s2: st === 2, s3: st === 3, s4: st === 4, s5: st === 5, s6: st === 6,
       skip: () => go(1), start: () => go(2), back: () => go(Math.max(1, st - 1)), edit: () => go(2),
