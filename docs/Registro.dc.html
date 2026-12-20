@@ -37,6 +37,7 @@ input::placeholder,textarea::placeholder{color:var(--muted)}
 .mt-bub{position:relative;align-self:flex-start;padding:10px 14px;border-radius:16px 16px 16px 4px;background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--hi),0 12px 28px -12px var(--gshadow);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);font:500 15px/1.35 Geist,sans-serif;color:var(--fg);animation:mtpop .45s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes mtpop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
 .mt-pop{background:var(--popbg);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--hi),0 24px 48px -16px var(--gshadow);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%)}.mt-opt:hover,.mt-opt:focus-visible{background:var(--chip)!important}
+.mt-seg-on{position:relative;overflow:hidden}.mt-seg-on::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--bg),transparent);opacity:.45;transform:translateX(-100%);animation:mtseg 2.4s ease-in-out infinite}@keyframes mtseg{to{transform:translateX(100%)}}@media (prefers-reduced-motion:reduce){.mt-seg-on::after{animation:none}}
 *{accent-color:var(--fg);-webkit-tap-highlight-color:transparent}
 @keyframes mtload{from{transform:scaleX(0)}to{transform:scaleX(1)}}.mt-load{animation:mtload 2.2s cubic-bezier(.4,0,.2,1) both}@keyframes mtfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.mt-splash{animation:mtfade .8s ease-out both}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--fg);outline-offset:2px}
@@ -60,9 +61,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 </sc-if>
 
 <sc-if value="{{ stepOn }}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px">
-<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 13px; letter-spacing: 0.08em; color: var(--muted)">{{ stepLbl }}</span>
-<button onClick="{{ finish }}" style="height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 600 14px Geist, sans-serif; cursor: pointer">Terminar</button>
+<div style="display: flex; align-items: center; gap: 10px; min-height: 44px">
+<div role="progressbar" aria-label="{{ stepAria }}" aria-valuemin="1" aria-valuemax="7" aria-valuenow="{{ stepN }}" style="flex: 1; height: 44px; box-sizing: border-box; padding: 0 16px 0 14px; border-radius: 999px; display: flex; align-items: center; gap: 12px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), 0 12px 28px -14px var(--gshadow); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%)">
+<span style="font-family: 'Geist Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums"><span style="color: var(--fg)">{{ stepNum }}</span><span style="color: var(--muted)">/07</span></span>
+<span style="font-size: 13px; font-weight: 600; color: var(--fg); white-space: nowrap">{{ stepTopic }}</span>
+<div aria-hidden="true" style="flex: 1; display: flex; align-items: center; gap: 3px; min-width: 0"><sc-for list="{{ stepSegs }}" as="sg" hint-placeholder-count="7"><div class="{{ sg.cls }}" style="{{ sg.style }}"></div></sc-for></div>
+</div>
+<button onClick="{{ finish }}" style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--gline); background: var(--chip); color: var(--fg); font: 600 14px Geist, sans-serif; cursor: pointer; box-shadow: inset 0 1px 0 var(--hi); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">Terminar</button>
 </div>
 </sc-if>
 
@@ -318,7 +323,7 @@ class Component extends DCLogic {
       unhov: () => this.setState({ hov: null }),
       cowDone: s.pending ? 'mt-off mt-fix st-8' : s.mood ? 'mt-fix st-' + face(s.mood) : '',
       p0: p === 0, p1: p === 1, p2: p === 2, p3: p === 3, p4: p === 4, p5: p === 5, p6: p === 6, p7: p === 7, done: p === 8,
-      stepOn: p >= 1 && p <= 7, stepLbl: 'PREGUNTA ' + p + ' DE 7 · OPCIONAL', finish: () => this.saveDay({}),
+      stepOn: p >= 1 && p <= 7, stepN: p, stepNum: '0' + p, stepTopic: ['', 'Energía', 'Sueño', 'Calma', 'Emociones', 'Influencias', 'Nota', 'Intimidad'][p] || '', stepAria: 'Pregunta ' + p + ' de 7', stepSegs: [1, 2, 3, 4, 5, 6, 7].map((i) => ({ cls: i === p ? 'mt-seg-on' : '', style: 'height: 4px; border-radius: 2px; flex: ' + (i === p ? '2.2' : '1') + '; background: ' + (i <= p ? 'var(--fg)' : 'var(--track)') + '; opacity: ' + (i < p ? '0.55' : '1') + '; transition: flex .35s cubic-bezier(.2,.8,.2,1), background .35s, opacity .35s' })), finish: () => this.saveDay({}),
       quick, quickOn: false, notPend: !s.pending, pendOn: !!s.pending, quickQ: s.dia.today ? '¿Algo influyó hoy?' : '¿Algo influyó ese día?', energyOn: !s.pending && !!s.energy, more: () => this.setState({ p: 1, corr: false, hov: null }),
       nextLbl: p === 7 ? 'Guardar' : filled ? 'Siguiente' : 'Omitir', nextBg: filled || p === 7 ? 'var(--fg)' : 'var(--chip)', nextFg: filled || p === 7 ? 'var(--bg)' : 'var(--fg)', nextBorder: filled || p === 7 ? 'none' : '1px solid var(--line)',
       corr: s.corr, notCorr: !s.corr, showNav: p >= 1 && p <= 7, showKeep: s.corr && p === 0, topBar: s.corr || (!s.dia.today && p < 8), topTxt: (s.corr ? 'Editando ' : 'Registrando ') + s.dia.short, diaLabel: s.dia.label, g1: s.dia.today ? (hr < 5 || hr >= 19 ? 'Buenas noches.' : hr < 12 ? 'Buenos días.' : 'Buenas tardes.') : s.dia.short.charAt(0).toUpperCase() + s.dia.short.slice(1) + '.', g2: s.dia.today ? '¿Cómo te sientes hoy?' : '¿Cómo te sentiste?', hoy: s.dia.today ? 'hoy' : 'ese día', anoche: s.dia.today ? 'anoche' : 'la noche anterior', tuDia: s.dia.today ? 'tu día' : 'ese día', heroTag: s.dia.today ? 'REGISTRO DE HOY' : 'REGISTRO · ' + s.dia.short.toUpperCase(), heroTitle: s.pending ? 'Día no registrado' : s.dia.today && night ? 'Buenas noches.' : 'Día registrado', streakOn: !s.pending && s.dia.today && streak > 0, streakTxt: 'Llevas ' + streak + (streak === 1 ? ' día seguido.' : ' días seguidos.'), doneSub: s.pending ? 'Sin registro' : nDays >= 7 ? 'Ya puedes ver tus patrones en Análisis.' : (7 - nDays === 1 ? 'Falta 1 día' : 'Faltan ' + (7 - nDays) + ' días') + ' de registro para descubrir tu primer patrón.',
