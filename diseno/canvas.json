@@ -32,7 +32,7 @@
    "x": 940,
    "y": 0,
    "w": 390,
-   "h": 1000,
+   "h": 1160,
    "title": "3 · Historial",
    "is_interactive": true,
    "radius": 40
@@ -77,7 +77,7 @@
    "x": 940,
    "y": 1880,
    "w": 390,
-   "h": 1000,
+   "h": 1160,
    "title": "3 · Historial (claro)",
    "is_interactive": true,
    "radius": 40

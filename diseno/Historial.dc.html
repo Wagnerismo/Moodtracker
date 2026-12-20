@@ -38,7 +38,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fg);outline-offs
 button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 </style>
 </helmet>
-<div class="{{ themeClass }}" onMouseMove="{{ __move }}" onMouseLeave="{{ __leave }}" style="width: 390px; height: 1000px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--fg); font-family: Geist, system-ui, sans-serif; background: var(--bg)">
+<div class="{{ themeClass }}" onMouseMove="{{ __move }}" onMouseLeave="{{ __leave }}" style="width: 390px; height: 1160px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--fg); font-family: Geist, system-ui, sans-serif; background: var(--bg)">
 <div aria-hidden="true" style="position: absolute; inset: -40px; pointer-events: none; transform: translate3d({{ __px }}px, {{ __py }}px, 0); transition: transform 0.8s ease-out">
 <div class="mt-b1" style="position: absolute; left: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--glow1), transparent 65%)"></div>
 <div class="mt-b2" style="position: absolute; right: -140px; top: -120px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, var(--glow2), transparent 65%)"></div>
@@ -47,10 +47,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 </div>
 
 <div style="position: absolute; inset: 0; padding: 116px 24px 140px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
 <div style="display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">{{ monthSub }}</span>
+<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">{{ headSub }}</span>
 <h1 style="font-size: 34px; font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: -0.01em">Historial</h1>
 </div>
+<button onClick="{{ toggleView }}" style="height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); display: flex; align-items: center; gap: 8px; font: 600 14px Geist, sans-serif; cursor: pointer; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>{{ viewBtn }}</button>
+</div>
+<sc-if value="{{ monthView }}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
 <button onClick="{{ prevM }}" aria-label="Mes anterior" disabled="{{ prevOff }}" style="width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer; opacity: {{ prevOp }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 4 6 9l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 <span aria-live="polite" style="font-size: 20px; font-weight: 600">{{ monthName }}</span>
@@ -90,6 +94,30 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 <a href="{{ L.Registrar }}" onClick="{{ selGo }}" style="height: 48px; border-radius: 999px; background: var(--fg); color: var(--bg); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 700">Registrar este día</a>
 </sc-if>
 </div>
+</sc-if>
+<sc-if value="{{ weekView }}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<sc-if value="{{ d.has }}" hint-placeholder-val="{{ true }}">
+<div style="border-radius: 24px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 18px 36px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 16px; font-weight: 600">{{ d.label }}</span>
+<a href="{{ L.Registrar }}" onClick="{{ d.go }}" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 600; color: var(--fg)">Editar</a>
+</div>
+<div style="display: flex; gap: 6px; flex-wrap: nowrap; overflow: hidden">
+<sc-for list="{{ d.chips }}" as="c" hint-placeholder-count="3">
+<span style="height: 32px; padding: 0 12px; border-radius: 999px; background: var(--tagbg); color: var(--tagfg); display: flex; align-items: center; gap: 7px; font-size: 14px; flex-shrink: 1; min-width: 0; box-sizing: border-box"><sc-if value="{{ c.hasL }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 500">{{ c.l }}</span><span aria-hidden="true" style="width: 1px; height: 12px; background: currentColor; opacity: 0.4"></span></sc-if><span style="font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ c.v }}</span></span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ d.empty }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 24px; border: 1px dashed var(--line); padding: 12px 12px 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">{{ d.label }}</span><span style="font-size: 13px; color: var(--muted)">Sin registro</span></span>
+<a href="{{ L.Registrar }}" onClick="{{ d.go }}" style="height: 40px; padding: 0 16px; border-radius: 999px; background: var(--fg); color: var(--bg); display: flex; align-items: center; text-decoration: none; font-size: 14px; font-weight: 700; flex-shrink: 0">Registrar</a>
+</div>
+</sc-if>
+</sc-for>
+</sc-if>
 </div>
 <nav aria-label="Secciones" style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: var(--nav); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 18px 40px -10px var(--shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%)">
 <a href="{{ L.Registrar }}" aria-label="Registrar" style="width: 48px; height: 48px; border-radius: 999px; color: var(--fg2); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
@@ -105,7 +133,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["oscuro","claro"],"default":"oscuro"},"$preview":{"width":390,"height":1000}}'>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["oscuro","claro"],"default":"oscuro"},"$preview":{"width":390,"height":1160}}'>
 class Component extends DCLogic {
   renderVals() {
     const __t = (this.state && this.state.tema) || this.props.tema || 'oscuro', __c = __t === 'claro' ? 'Claro' : '';
@@ -149,8 +177,17 @@ class Component extends DCLogic {
       sr.tags && sr.tags.includes('otro') && sr.otroTxt ? [{ l: '', v: String(sr.otroTxt), hasL: false }] : []);
     const selGo = () => { if (!sel) return; try { window.localStorage.setItem('mt2.editar', JSON.stringify({ key: key(sel), short, label: label.replace(/^Hoy, /, ''), today: isToday(sel) })); } catch (e) {} };
     const minOff = -11;
+    const view = (this.state && this.state.view) || 'semana';
+    const dk = (dt) => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    const week = Array.from({ length: 7 }, (_, i) => {
+      const dt = new Date(2026, 11, 19 - i), k = dk(dt), r = load(k), has = !!(r && typeof r.mood === 'number');
+      const dn = DIA[dt.getDay()], sh = dn + ' ' + dt.getDate(), lab = dn.charAt(0).toUpperCase() + dn.slice(1) + ' ' + dt.getDate() + ' de ' + MES[dt.getMonth()];
+      const chips = !has ? [] : [{ l: 'Ánimo', v: r.mood + '/10', hasL: true }].concat((r.emo || []).concat((r.tags || []).filter((x) => x !== 'otro' && x !== 'ninguno')).slice(0, 2).map((x) => ({ l: '', v: x, hasL: false })));
+      return { has, empty: !has, chips, label: i === 0 ? 'Hoy · ' + sh : i === 1 ? 'Ayer · ' + sh : sh.charAt(0).toUpperCase() + sh.slice(1),
+        go: () => { try { window.localStorage.setItem('mt2.editar', JSON.stringify({ key: k, short: sh, label: lab, today: i === 0 })); } catch (e) {} } };
+    });
     return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),
-      monthSub: off === 0 ? 'ESTE MES' : String(Y), monthName: MES[M].charAt(0).toUpperCase() + MES[M].slice(1) + ' ' + Y,
+      weekView: view !== 'mes', monthView: view === 'mes', headSub: view === 'mes' ? (off === 0 ? 'ESTE MES' : String(Y)) : 'ÚLTIMOS 7 DÍAS', viewBtn: view === 'mes' ? 'Ver semana' : 'Ver mes', toggleView: () => this.setState({ view: view === 'mes' ? 'semana' : 'mes' }), week, monthName: MES[M].charAt(0).toUpperCase() + MES[M].slice(1) + ' ' + Y,
       prevM: () => { if (off > minOff) this.setState({ mOff: off - 1 }); }, nextM: () => { if (off < 0) this.setState({ mOff: off + 1 }); },
       prevOff: off <= minOff, nextOff: off >= 0, prevOp: off <= minOff ? '0.35' : '1', nextOp: off >= 0 ? '0.35' : '1',
       wk: ['L', 'M', 'M', 'J', 'V', 'S', 'D'], cells,
