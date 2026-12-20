@@ -1,0 +1,133 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T23:05:00Z"
+ },
+ "title": "Moodtracker: onboarding, registro y estado",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 · Splash y onboarding",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "Registro.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 · Registrar",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "Historial.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 1000,
+   "title": "3 · Historial",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "Insights.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 1640,
+   "title": "4 · Análisis",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "Ajustes.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 1180,
+   "title": "5 · Ajustes",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "MainClaro.dc.html": {
+   "x": 0,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "title": "1 · Splash y onboarding (claro)",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "RegistroClaro.dc.html": {
+   "x": 470,
+   "y": 1880,
+   "w": 390,
+   "h": 844,
+   "title": "2 · Registrar (claro)",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "HistorialClaro.dc.html": {
+   "x": 940,
+   "y": 1880,
+   "w": 390,
+   "h": 1000,
+   "title": "3 · Historial (claro)",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "InsightsClaro.dc.html": {
+   "x": 1410,
+   "y": 1880,
+   "w": 390,
+   "h": 1640,
+   "title": "4 · Análisis (claro)",
+   "is_interactive": true,
+   "radius": 40
+  },
+  "AjustesClaro.dc.html": {
+   "x": 1880,
+   "y": 1880,
+   "w": 390,
+   "h": 1180,
+   "title": "5 · Ajustes (claro)",
+   "is_interactive": true,
+   "radius": 40
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Registro.dc.html",
+  "Historial.dc.html",
+  "Insights.dc.html",
+  "Ajustes.dc.html",
+  "MainClaro.dc.html",
+  "RegistroClaro.dc.html",
+  "HistorialClaro.dc.html",
+  "InsightsClaro.dc.html",
+  "AjustesClaro.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "Moodtracker · iteración 1 · modo oscuro",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "t2": {
+   "x": 0,
+   "y": 1720,
+   "text": "Modo claro",
+   "kind": "title1",
+   "maxW": 2270
+  }
+ },
+ "designSystems": []
+}

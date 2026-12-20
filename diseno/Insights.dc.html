@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Insights</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-oscuro{--teal:#C9C9CC;--popbg:rgba(28,28,30,0.92);--bg:#0E0E0F;--fg:#F4F4F5;--fg2:#C9C9CC;--muted:#9B9BA0;--card:rgba(255,255,255,0.05);--g1:rgba(255,255,255,0.09);--g2:rgba(255,255,255,0.02);--lo:rgba(0,0,0,0.3);--chip:rgba(255,255,255,0.07);--nav:rgba(36,36,38,0.45);--gline:rgba(255,255,255,0.11);--hi:rgba(255,255,255,0.18);--gshadow:rgba(0,0,0,0.6);--line:rgba(255,255,255,0.09);--link:#F4F4F5;--accent:#E4E4E7;--track:#3A3A3D;--tagbg:rgba(255,255,255,0.08);--tagfg:#E4E4E7;--shadow:rgba(0,0,0,0.45);--scheme:dark;--glow1:rgba(255,255,255,0.10);--glow2:rgba(255,255,255,0.15);--glow3:rgba(255,255,255,0.07);--herobg:linear-gradient(140deg,#F4F4F5 0%,#C4C4C8 100%);--herofg:#111112;--herochip:rgba(17,17,18,0.88);--herochipfg:#F4F4F5;--iso-t1:#6A6A6F;--iso-t2:#44444A;--iso-l1:#34343A;--iso-l2:#232327;--iso-r1:#202024;--iso-r2:#141416;--iso-edge:rgba(255,255,255,0.55);--iso-d1:#141416;--iso-d2:#0A0A0B;--cow-top:#77777D;--cow-front:#55555B;--cow-side:#3C3C42;--cow-bot:#1E1E21;--cow-dark:#121214;--cow-edge:rgba(255,255,255,0.10);--cow-shadow:rgba(0,0,0,0.6);--iso-shadow:#000000;--iso-line:rgba(255,255,255,0.35)}
+.t-claro{--teal:#3A3A3D;--popbg:rgba(255,255,255,0.94);--bg:#EBEBED;--fg:#111112;--fg2:#3A3A3D;--muted:#6A6A70;--card:rgba(255,255,255,0.55);--g1:rgba(255,255,255,0.78);--g2:rgba(255,255,255,0.32);--lo:rgba(17,17,18,0.04);--chip:rgba(255,255,255,0.6);--nav:rgba(255,255,255,0.5);--gline:rgba(255,255,255,0.95);--hi:#FFFFFF;--gshadow:rgba(17,17,18,0.14);--line:rgba(17,17,18,0.10);--link:#111112;--accent:#1C1C1E;--track:#D2D2D6;--tagbg:rgba(17,17,18,0.06);--tagfg:#2A2A2D;--shadow:rgba(17,17,18,0.12);--scheme:light;--glow1:rgba(17,17,18,0.07);--glow2:rgba(17,17,18,0.10);--glow3:rgba(255,255,255,0.95);--herobg:linear-gradient(140deg,#2C2C2F 0%,#111112 100%);--herofg:#F4F4F5;--herochip:rgba(255,255,255,0.14);--herochipfg:#F4F4F5;--iso-t1:#FFFFFF;--iso-t2:#EDEDF0;--iso-l1:#DEDEE2;--iso-l2:#C6C6CC;--iso-r1:#B8B8BF;--iso-r2:#9E9EA6;--iso-edge:#FFFFFF;--iso-d1:#3A3A3F;--iso-d2:#1E1E22;--cow-top:#FFFFFF;--cow-front:#E8E8EB;--cow-side:#CDCDD2;--cow-bot:#A9A9AF;--cow-dark:#2A2A2E;--cow-edge:rgba(17,17,18,0.06);--cow-shadow:rgba(17,17,18,0.22);--iso-shadow:#2A2A30;--iso-line:rgba(17,17,18,0.25)}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px}a:hover{opacity:0.75}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+[data-wheel]::-webkit-scrollbar{display:none}
+.mt-b1{animation:mtd1 16s ease-in-out infinite alternate}.mt-b2{animation:mtd2 20s ease-in-out infinite alternate}.mt-b3{animation:mtd3 24s ease-in-out infinite alternate}
+@keyframes mtd1{from{transform:translate(0,0) scale(1)}to{transform:translate(60px,40px) scale(1.15)}}
+@keyframes mtd2{from{transform:translate(0,0) scale(1.05)}to{transform:translate(-50px,60px) scale(0.95)}}
+@keyframes mtd3{from{transform:translate(0,0) scale(1)}to{transform:translate(40px,-50px) scale(1.2)}}
+@keyframes mtspin{from{transform:rotateX(-22deg) rotateY(-35deg)}to{transform:rotateX(-22deg) rotateY(325deg)}}
+.mt-cow{animation:mtspin 6s linear infinite}
+@keyframes mteye{0%,9.95%{opacity:1}10.00%,100%{opacity:0}}
+.mt-e0,.mt-e1,.mt-e2,.mt-e3,.mt-e4,.mt-e5,.mt-e6,.mt-e7,.mt-e8,.mt-e9{animation:mteye 20s step-end infinite}.mt-e0{animation-delay:-0.42s}.mt-e1{animation-delay:-18.42s}.mt-e2{animation-delay:-16.42s}.mt-e3{animation-delay:-14.42s}.mt-e4{animation-delay:-12.42s}.mt-e5{animation-delay:-10.42s}.mt-e6{animation-delay:-8.42s}.mt-e7{animation-delay:-6.42s}.mt-e8{animation-delay:-4.42s}.mt-e9{animation-delay:-2.42s}
+@media (prefers-reduced-motion: reduce){.mt-b1,.mt-b2,.mt-b3,.mt-cow,.mt-e0,.mt-e1,.mt-e2,.mt-e3,.mt-e4,.mt-e5,.mt-e6,.mt-e7,.mt-e8,.mt-e9{animation:none}}
+.mt-tip{position:relative;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;opacity:.75;cursor:pointer;padding:0;font:600 11px Geist,sans-serif}.mt-tip:hover,.mt-tip:focus{opacity:1}.mt-tipb{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,4px);width:220px;padding:10px 12px;border-radius:14px;background:var(--fg);color:var(--bg);font:400 13px/1.4 Geist,sans-serif;text-align:left;box-shadow:0 12px 28px -8px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:20}.mt-tip:hover .mt-tipb,.mt-tip:focus .mt-tipb{opacity:1;transform:translate(-50%,0)}
+@keyframes mtsway{0%,100%{transform:rotateX(-18deg) rotateY(-30deg) translateY(0)}50%{transform:rotateX(-14deg) rotateY(-8deg) translateY(-5px)}}
+.mt-fix .mt-cow{animation:mtsway 2.8s ease-in-out infinite}.mt-fix .mt-e0{animation:none!important;opacity:0!important}.mt-fix.st-0 .mt-e0{opacity:1!important}.mt-fix .mt-e1{animation:none!important;opacity:0!important}.mt-fix.st-1 .mt-e1{opacity:1!important}.mt-fix .mt-e2{animation:none!important;opacity:0!important}.mt-fix.st-2 .mt-e2{opacity:1!important}.mt-fix .mt-e3{animation:none!important;opacity:0!important}.mt-fix.st-3 .mt-e3{opacity:1!important}.mt-fix .mt-e4{animation:none!important;opacity:0!important}.mt-fix.st-4 .mt-e4{opacity:1!important}.mt-fix .mt-e5{animation:none!important;opacity:0!important}.mt-fix.st-5 .mt-e5{opacity:1!important}.mt-fix .mt-e6{animation:none!important;opacity:0!important}.mt-fix.st-6 .mt-e6{opacity:1!important}.mt-fix .mt-e7{animation:none!important;opacity:0!important}.mt-fix.st-7 .mt-e7{opacity:1!important}.mt-fix .mt-e8{animation:none!important;opacity:0!important}.mt-fix.st-8 .mt-e8{opacity:1!important}.mt-fix .mt-e9{animation:none!important;opacity:0!important}.mt-fix.st-9 .mt-e9{opacity:1!important}.mt-off,.mt-off *{animation:none!important;transition:none!important}
+.mt-bub{position:relative;align-self:flex-start;padding:10px 14px;border-radius:16px 16px 16px 4px;background:linear-gradient(135deg,var(--g1),var(--g2));border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--hi),0 12px 28px -12px var(--gshadow);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);font:500 15px/1.35 Geist,sans-serif;color:var(--fg);animation:mtpop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes mtpop{from{opacity:0;transform:translateY(6px) scale(.96)}to{opacity:1;transform:none}}
+.mt-pop{background:var(--popbg);border:1px solid var(--gline);box-shadow:inset 0 1px 0 var(--hi),0 24px 48px -16px var(--gshadow);backdrop-filter:blur(40px) saturate(180%);-webkit-backdrop-filter:blur(40px) saturate(180%)}.mt-opt:hover,.mt-opt:focus-visible{background:var(--chip)!important}
+*{accent-color:var(--fg);-webkit-tap-highlight-color:transparent}
+@keyframes mtload{from{transform:scaleX(0)}to{transform:scaleX(1)}}.mt-load{animation:mtload 2.2s cubic-bezier(.4,0,.2,1) both}@keyframes mtfade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.mt-splash{animation:mtfade .8s ease-out both}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--fg);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+</style>
+</helmet>
+<div class="{{ themeClass }}" onMouseMove="{{ __move }}" onMouseLeave="{{ __leave }}" style="width: 390px; height: 1640px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--fg); font-family: Geist, system-ui, sans-serif; background: var(--bg)">
+<div aria-hidden="true" style="position: absolute; inset: -40px; pointer-events: none; transform: translate3d({{ __px }}px, {{ __py }}px, 0); transition: transform 0.8s ease-out">
+<div class="mt-b1" style="position: absolute; left: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--glow1), transparent 65%)"></div>
+<div class="mt-b2" style="position: absolute; right: -140px; top: -120px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, var(--glow2), transparent 65%)"></div>
+<div class="mt-b2" style="position: absolute; right: -60px; top: 620px; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, var(--glow1), transparent 65%)"></div>
+<div class="mt-b3" style="position: absolute; left: 60px; top: 380px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, var(--glow3), transparent 65%)"></div>
+</div>
+
+<div style="position: absolute; inset: 0; padding: 116px 24px 140px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="font-size: 34px; font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: -0.01em">Análisis</h1>
+
+<div style="border-radius: 28px; padding: 22px; color: var(--herofg); background: var(--herobg); display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em">TUS PATRONES</span>
+<sc-if value="{{ hasPat }}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{ pats }}" as="pt" hint-placeholder-count="3">
+<div style="display: flex; gap: 14px; align-items: flex-start; padding-top: 14px; border-top: 1px solid rgba(127,127,127,0.3)">
+<span style="font-size: 26px; font-weight: 700; line-height: 1; min-width: 56px">{{ pt.delta }}</span>
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 16px; font-weight: 600; line-height: 1.35">{{ pt.txt }}</span><span style="font-size: 13px; font-weight: 500">{{ pt.meta }}</span></span>
+</div>
+</sc-for>
+<span style="font-size: 13px; font-weight: 500; line-height: 1.4">Son relaciones en tus datos, no causas. Tú decides qué significan.</span>
+</sc-if>
+<sc-if value="{{ noPat }}" hint-placeholder-val="{{ true }}">
+<span style="font-size: 22px; font-weight: 700; line-height: 1.2">{{ lockTitle }}</span>
+<span style="font-size: 15px; font-weight: 500; line-height: 1.4">{{ lockSub }}</span>
+<div role="img" aria-label="{{ progLbl }}" style="height: 8px; border-radius: 999px; background: rgba(127,127,127,0.3); overflow: hidden"><div style="height: 100%; width: {{ prog }}%; border-radius: 999px; background: var(--herofg)"></div></div>
+<div style="border-radius: 18px; border: 1px dashed rgba(127,127,127,0.6); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em">ASÍ SE VERÁ</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.35">«Los días que haces ejercicio, tu ánimo fue 2 puntos más alto.»</span>
+</div>
+</sc-if>
+</div>
+
+<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">CONSTANCIA</span>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 52px; font-weight: 700; line-height: 1">{{ nReg }}</span><span style="font-size: 16px; font-weight: 600">de los últimos 30 días ({{ pct }} %)</span></div>
+<span style="font-size: 14px; font-weight: 500">{{ streakTxt }}</span>
+</div>
+
+<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 17px; font-weight: 600">Estabilidad del ánimo</span>
+<span style="font-size: 14px; color: var(--muted); line-height: 1.4">Disponible con 7 días registrados.</span>
+</div>
+
+<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 17px; font-weight: 600">Esta semana</span>
+<sc-for list="{{ trend }}" as="t" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 15px">{{ t.l }}</span>
+<span style="display: flex; align-items: baseline; gap: 8px"><span style="font-size: 20px; font-weight: 700">{{ t.v }}</span><span style="font-size: 12px; color: var(--muted)">Sin comparación aún</span></span>
+</div>
+</sc-for>
+</div>
+
+<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 17px; font-weight: 600">Ánimo por día</span>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; align-items: end; height: 120px">
+<sc-for list="{{ week }}" as="d" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 120px">
+<div style="width: 100%; border-radius: 10px; height: {{ d.h }}; background: {{ d.bg }}"></div>
+<span style="font-size: 12px; color: var(--muted)">{{ d.l }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<h2 style="font-size: 26px; font-weight: 600; margin: 12px 0 0">Resumen del mes</h2>
+<sc-for list="{{ months }}" as="m" hint-placeholder-count="1">
+<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 18px; font-weight: 600">{{ m }}</span>
+<span style="font-size: 14px; color: var(--muted); line-height: 1.4">Disponible con 7 días registrados.</span>
+<button style="height: 46px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--fg); font: 600 15px Geist, sans-serif; cursor: pointer">Generar resumen</button>
+</div>
+</sc-for>
+</div>
+<nav aria-label="Secciones" style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: var(--nav); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 18px 40px -10px var(--shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%)">
+<a href="{{ L.Registrar }}" aria-label="Registrar" style="width: 48px; height: 48px; border-radius: 999px; color: var(--fg2); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+<a href="{{ L.Historial }}" aria-label="Historial" style="width: 48px; height: 48px; border-radius: 999px; color: var(--fg2); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg></a>
+<a href="{{ L.Insights }}" aria-current="page" style="height: 48px; padding: 0 18px; border-radius: 999px; background: var(--fg); color: var(--bg); display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 15l4-4 3 3 5-6"/></svg>Análisis</a>
+<a href="{{ L.Ajustes }}" aria-label="Ajustes" style="width: 48px; height: 48px; border-radius: 999px; color: var(--fg2); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></a>
+</nav>
+
+<button onClick="{{ __toggleTheme }}" aria-label="{{ __themeLabel }}" style="position: absolute; top: 56px; right: 24px; z-index: 5; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--gline); background: var(--chip); color: var(--fg); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: inset 0 1px 0 var(--hi); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px)">
+<sc-if value="{{ __isDark }}" hint-placeholder-val="{{ true }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></sc-if>
+<sc-if value="{{ __isLight }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></sc-if>
+</button>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tema":{"editor":"enum","options":["oscuro","claro"],"default":"oscuro"},"$preview":{"width":390,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const __t = (this.state && this.state.tema) || this.props.tema || 'oscuro', __c = __t === 'claro' ? 'Claro' : '';
+    const __L = { Registrar: 'Registro' + __c + '.dc.html', Historial: 'Historial' + __c + '.dc.html', Insights: 'Insights' + __c + '.dc.html', Ajustes: 'Ajustes' + __c + '.dc.html', Main: 'Main' + __c + '.dc.html' };
+    const load = (k) => { try { return JSON.parse(window.localStorage.getItem('moodtracker.dia.' + k) || 'null'); } catch (e) { return null; } };
+    const demo = {};
+    const day = (n) => '2026-12-' + String(n).padStart(2, '0');
+    const rec = {}; for (let n = 1; n <= 19; n++) { const r = load(day(n)) || demo[day(n)]; if (r) rec[n] = r; }
+    const regs = Object.keys(rec).map(Number).sort((a, b) => a - b);
+    let streak = 0; for (let n = rec[19] ? 19 : 18; n >= 1 && rec[n]; n--) streak++;
+    let gap = 0; for (let i = 1; i < regs.length; i++) gap = Math.max(gap, regs[i] - regs[i - 1] - 1);
+    const avg = (k) => { const v = regs.map((n) => rec[n][k]).filter((x) => typeof x === 'number'); return v.length ? Math.round(v.reduce((a, b) => a + b, 0) / v.length) : '—'; };
+    const PH = { 'ejercicio': 'haces ejercicio', 'dormí mal': 'duermes mal', 'dormí bien': 'duermes bien', 'alcohol': 'tomas alcohol', 'cafeína': 'tomas cafeína', 'vida social': 'ves gente', 'trabajo': 'trabajas', 'pantallas': 'pasas mucho tiempo en pantallas', 'aire libre': 'sales al aire libre', 'tiempo en familia': 'pasas tiempo en familia', 'siesta': 'duermes siesta', 'meditación': 'meditas', 'estudio': 'estudias', 'pareja': 'compartes con tu pareja' };
+    const md = regs.filter((n) => typeof rec[n].mood === 'number');
+    const mean = (x) => x.reduce((a, b) => a + b, 0) / x.length;
+    const vt = (n) => { const r = rec[n], t = (r.tags || []).slice(); if (!t.includes('dormí bien') && !t.includes('dormí mal')) { const q = r.noSleep ? 1 : r.sleep; if (typeof q === 'number') { if (q <= 2) t.push('dormí mal'); else if (q >= 4) t.push('dormí bien'); } } const wd = new Date(2026, 11, n).getDay(); if (wd === 0 || wd === 6) t.push('fin de semana'); return t; };
+    const tagSet = [...new Set([].concat(...md.map(vt)))].filter((t) => t !== 'otro' && t !== 'ninguno');
+    const pats = tagSet.map((t) => { const wi = md.filter((n) => vt(n).includes(t)).map((n) => rec[n].mood), wo = md.filter((n) => !vt(n).includes(t)).map((n) => rec[n].mood); if (wi.length < 3 || wo.length < 3) return null; const d = mean(wi) - mean(wo); return Math.abs(d) < 1 ? null : { t, d, a: wi.length, b: wo.length }; }).filter(Boolean).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 3).map((x) => { const v = Math.abs(x.d).toFixed(1).replace('.', ',').replace(',0', ''); return { delta: (x.d > 0 ? '+' : '−') + v, txt: (x.t === 'fin de semana' ? 'Los fines de semana' : 'Los días que ' + (PH[x.t] || 'marcas «' + x.t + '»')) + ', tu ánimo fue ' + v + (v === '1' ? ' punto más ' : ' puntos más ') + (x.d > 0 ? 'alto.' : 'bajo.'), meta: x.a + ' días con, ' + x.b + ' sin' }; });
+    const faltan = Math.max(0, 7 - md.length);
+    const w = [['Lun', 14], ['Mar', 15], ['Mié', 16], ['Jue', 17], ['Vie', 18], ['Sáb', 19], ['Dom', 20]].map(([l, n]) => [l, rec[n] && typeof rec[n].mood === 'number' ? rec[n].mood : 0]);
+    return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),  months: ['Diciembre 2026'], pats, hasPat: pats.length > 0, noPat: pats.length === 0, prog: String(Math.round(Math.min(1, md.length / 7) * 100)), progLbl: md.length + ' de 7 días', lockTitle: faltan > 0 ? 'Tu primer patrón aparece a los 7 días.' : 'Aún no hay un patrón claro.', lockSub: faltan > 0 ? (faltan === 1 ? 'Falta 1 día' : 'Faltan ' + faltan + ' días') + ' de registro. Si marcas qué influyó en tu día, aquí verás cómo se relaciona con tu ánimo.' : 'Todavía no hay diferencias claras. Cada etiqueta necesita al menos 3 días con ella y 3 sin ella.', nReg: String(regs.length), pct: String(Math.round(regs.length / 30 * 100)), streakTxt: streak + (streak === 1 ? ' seguido' : ' seguidos') + ' · pausa máx. ' + gap,
+      trend: [{ l: 'Ánimo', v: avg('mood') }, { l: 'Energía', v: avg('energy') }, { l: 'Sueño', v: avg('sleep') }],
+      week: w.map(([l, v]) => ({ l, h: v ? (v * 9) + 'px' : '4px', bg: v ? 'var(--accent)' : 'var(--line)' })) };
+  }
+}
+</script>
+</body>
+</html>
