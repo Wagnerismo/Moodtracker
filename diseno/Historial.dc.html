@@ -51,6 +51,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 <span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">ÚLTIMOS 90 DÍAS</span>
 <h1 style="font-size: 34px; font-weight: 600; line-height: 1.1; margin: 0; letter-spacing: -0.01em">Historial</h1>
 </div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 20px; font-weight: 600; line-height: 1.25">Aquí aparecerán tus días.</span>
+<span style="font-size: 15px; color: var(--muted); line-height: 1.45">Cada registro queda guardado en esta lista. Puedes editarlo cuando quieras.</span>
+<a href="{{ L.Registrar }}" style="height: 50px; border-radius: 999px; background: var(--fg); color: var(--bg); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 700; margin-top: 4px">Registrar hoy</a>
+</div>
+</sc-if>
+<sc-if value="{{ some }}" hint-placeholder-val="{{ true }}">
 <sc-for list="{{ days }}" as="d" hint-placeholder-count="4">
 <sc-if value="{{ d.has }}" hint-placeholder-val="{{ true }}">
 <div style="border-radius: 28px; background: linear-gradient(135deg, var(--g1), var(--g2)); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 24px 48px -16px var(--gshadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%); padding: 20px; display: flex; flex-direction: column; gap: 12px">
@@ -82,6 +90,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 </div>
 </sc-if>
 </sc-for>
+</sc-if>
 </div>
 <nav aria-label="Secciones" style="position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: var(--nav); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 18px 40px -10px var(--shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%)">
 <a href="{{ L.Registrar }}" aria-label="Registrar" style="width: 48px; height: 48px; border-radius: 999px; color: var(--fg2); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
@@ -102,20 +111,20 @@ class Component extends DCLogic {
   renderVals() {
     const __t = (this.state && this.state.tema) || this.props.tema || 'oscuro', __c = __t === 'claro' ? 'Claro' : '';
     const __L = { Registrar: 'Registro' + __c + '.dc.html', Historial: 'Historial' + __c + '.dc.html', Insights: 'Insights' + __c + '.dc.html', Ajustes: 'Ajustes' + __c + '.dc.html', Main: 'Main' + __c + '.dc.html' };
-    const load = (k) => { try { return JSON.parse(window.localStorage.getItem('moodtracker.dia.' + k) || 'null'); } catch (e) { return null; } };
+    const load = (k) => { try { return JSON.parse(window.localStorage.getItem('mt2.dia.' + k) || 'null'); } catch (e) { return null; } };
     const demo = {};
     const list = [['2026-12-19', 'sábado 19', 'Hoy, sábado 19 de diciembre', true], ['2026-12-18', 'viernes 18', 'Viernes 18 de diciembre'], ['2026-12-17', 'jueves 17', 'Jueves 17 de diciembre'], ['2026-12-16', 'miércoles 16', 'Miércoles 16 de diciembre']];
     const dash = (v) => v == null || v === '' ? '—' : v;
     const days = list.map(([key, short, label, today]) => {
       const r = load(key) || demo[key] || null;
-      const go = () => { try { window.localStorage.setItem('moodtracker.editar', JSON.stringify({ key, short, label, today: !!today })); } catch (e) {} };
+      const go = () => { try { window.localStorage.setItem('mt2.editar', JSON.stringify({ key, short, label, today: !!today })); } catch (e) {} };
       if (!r) return { day: short, has: false, empty: true, go, stats: [], chips: [], hasChips: false };
       const h = r.noSleep ? 0 : (r.sleepNd ? null : r.hours);
       const chips = [].concat(r.emo || [], (r.tags || []).filter((t) => t !== 'otro'), r.otroTxt ? [String(r.otroTxt).slice(0, 24)] : []).slice(0, 4);
       const stats = [{ v: dash(r.mood), l: 'Ánimo' }, { v: dash(r.energy), l: 'Energía' }, { v: r.noSleep ? 0 : dash(r.sleep), l: h == null || r.sleep == null && !r.noSleep ? 'Sueño' : 'Sueño · ' + h + ' h' }, { v: r.anx === 'si' ? dash(r.anxI) : r.anx === 'no' ? 0 : '—', l: 'Ansiedad' }].filter((x, i) => i === 0 || x.v !== '—');
       return { day: short, has: true, empty: false, go, chips, hasChips: chips.length > 0, stats, cols: String(stats.length) };
     });
-    return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),  days };
+    return { themeClass: 't-' + __t, L: __L, __isDark: __t !== 'claro', __isLight: __t === 'claro', __themeLabel: __t === 'claro' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro', __toggleTheme: () => this.setState({ tema: __t === 'claro' ? 'oscuro' : 'claro' }), __px: ((this.state && this.state.__px) || 0).toFixed(1), __py: ((this.state && this.state.__py) || 0).toFixed(1), __move: (e) => { if (this.__rm === undefined) this.__rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (this.__rm || this.__raf) return; const r = e.currentTarget.getBoundingClientRect(), x = e.clientX, y = e.clientY; this.__raf = requestAnimationFrame(() => { this.__raf = 0; this.setState({ __px: ((x - r.left) / r.width - 0.5) * -28, __py: ((y - r.top) / r.height - 0.5) * -28 }); }); }, __leave: () => this.setState({ __px: 0, __py: 0 }),  days, none: days.every((d) => !d.has), some: days.some((d) => d.has) };
   }
 }
 </script>

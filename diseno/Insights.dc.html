@@ -132,7 +132,7 @@ class Component extends DCLogic {
   renderVals() {
     const __t = (this.state && this.state.tema) || this.props.tema || 'oscuro', __c = __t === 'claro' ? 'Claro' : '';
     const __L = { Registrar: 'Registro' + __c + '.dc.html', Historial: 'Historial' + __c + '.dc.html', Insights: 'Insights' + __c + '.dc.html', Ajustes: 'Ajustes' + __c + '.dc.html', Main: 'Main' + __c + '.dc.html' };
-    const load = (k) => { try { return JSON.parse(window.localStorage.getItem('moodtracker.dia.' + k) || 'null'); } catch (e) { return null; } };
+    const load = (k) => { try { return JSON.parse(window.localStorage.getItem('mt2.dia.' + k) || 'null'); } catch (e) { return null; } };
     const demo = {};
     const day = (n) => '2026-12-' + String(n).padStart(2, '0');
     const rec = {}; for (let n = 1; n <= 19; n++) { const r = load(day(n)) || demo[day(n)]; if (r) rec[n] = r; }
