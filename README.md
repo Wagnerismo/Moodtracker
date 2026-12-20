@@ -22,6 +22,12 @@ Personas curiosas que miden cosas de su vida (sueño, pasos, hábitos) y quieren
 - **Onboarding mínimo**: solo pide el nombre. La fecha de nacimiento, el sexo y la ciudad se completan cuando la persona quiera, en Ajustes.
 - **Pendiente para después del MVP**: integración con Apple Salud y Google Fit para traer el sueño y los pasos.
 
+## Prototipo en línea
+
+La carpeta `docs/` tiene el prototipo exportado y navegable, con las cinco pantallas en modo oscuro y en modo claro. `index.html` abre la bienvenida.
+
+Link (una vez activado GitHub Pages desde `main` → `/docs`): https://wagnerismo.github.io/Moodtracker/
+
 ## Pantallas (`diseno/`)
 
 | Archivo | Pantalla |
