@@ -41,7 +41,7 @@
    "x": 1410,
    "y": 0,
    "w": 390,
-   "h": 1640,
+   "h": 1780,
    "title": "4 · Análisis",
    "is_interactive": true,
    "radius": 40
@@ -57,7 +57,7 @@
   },
   "MainClaro.dc.html": {
    "x": 0,
-   "y": 1880,
+   "y": 2020,
    "w": 390,
    "h": 844,
    "title": "1 · Splash y onboarding (claro)",
@@ -66,7 +66,7 @@
   },
   "RegistroClaro.dc.html": {
    "x": 470,
-   "y": 1880,
+   "y": 2020,
    "w": 390,
    "h": 844,
    "title": "2 · Registrar (claro)",
@@ -75,7 +75,7 @@
   },
   "HistorialClaro.dc.html": {
    "x": 940,
-   "y": 1880,
+   "y": 2020,
    "w": 390,
    "h": 1160,
    "title": "3 · Historial (claro)",
@@ -84,16 +84,16 @@
   },
   "InsightsClaro.dc.html": {
    "x": 1410,
-   "y": 1880,
+   "y": 2020,
    "w": 390,
-   "h": 1640,
+   "h": 1780,
    "title": "4 · Análisis (claro)",
    "is_interactive": true,
    "radius": 40
   },
   "AjustesClaro.dc.html": {
    "x": 1880,
-   "y": 1880,
+   "y": 2020,
    "w": 390,
    "h": 1180,
    "title": "5 · Ajustes (claro)",
@@ -123,7 +123,7 @@
   },
   "t2": {
    "x": 0,
-   "y": 1720,
+   "y": 1860,
    "text": "Modo claro",
    "kind": "title1",
    "maxW": 2270
