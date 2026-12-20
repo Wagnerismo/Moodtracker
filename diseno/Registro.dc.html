@@ -368,7 +368,7 @@ class Component extends DCLogic {
         typeof s.calm === 'number' ? [{ l: 'Tensión', v: s.calm + '/5', hasL: true }] : [],
         (s.emo || []).map((x) => ({ l: '', v: x, hasL: false })),
         (s.tags || []).filter((x) => x !== 'otro' && x !== 'ninguno').map((x) => ({ l: '', v: x, hasL: false })),
-        s.tags && s.tags.includes('otro') && s.otroTxt ? [{ l: '', v: String(s.otroTxt), hasL: false }] : []), doneBtn: s.pending ? 'Registrar este día' : 'Cambiar ánimo', heroRing: s.pending ? 'transparent' : 'var(--rosa)', heroOp: '1', heroFilter: 'none', heroPe: 'auto', pendStr: s.pending ? 'true' : 'false', showBack: p >= 1 && p <= 7, back: () => this.setState({ p: p - 1, hov: null }), 
+        s.tags && s.tags.includes('otro') && s.otroTxt ? [{ l: '', v: String(s.otroTxt), hasL: false }] : []), doneBtn: s.pending ? 'Registrar este día' : 'Cambiar ánimo', heroRing: 'transparent', heroOp: '1', heroFilter: 'none', heroPe: 'auto', pendStr: s.pending ? 'true' : 'false', showBack: p >= 1 && p <= 7, back: () => this.setState({ p: p - 1, hov: null }), 
       next: () => go(p + 1),
       goNext: () => { if (!nextOff) go(p + 1); },
       nextOff, nextOffStr: nextOff ? 'true' : 'false', nextCursor: nextOff ? 'not-allowed' : 'pointer', nextOpacity: nextOff ? '0.35' : '1',
