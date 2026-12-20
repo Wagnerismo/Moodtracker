@@ -46,6 +46,8 @@ La app real está en la carpeta `app/`, hecha con React Native y Expo. Ver `app/
 
 ### Notas técnicas
 
-- Los archivos `.dc.html` son componentes del editor de diseño de Claude. Cargan un `support.js` que pertenece a ese editor y no está incluido aquí, así que no se ven tal cual si se abren en el navegador. Sirven como referencia exacta de la estructura, los textos, los estilos (las variables de color de `.t-oscuro` y `.t-claro`) y la lógica de cada pantalla.
+- Los archivos `.dc.html` de `diseno/` son componentes del editor de diseño de Claude y cargan un `support.js` (el motor del editor) que no está en esa carpeta. Sirven como referencia exacta de la estructura, los textos, los estilos (las variables de color de `.t-oscuro` y `.t-claro`) y la lógica de cada pantalla.
+- `docs/` sí incluye `support.js`, así que esas mismas pantallas funcionan en el navegador, también abriendo `docs/index.html` directo desde el disco. Ahí los archivos `*Claro.dc.html` son copias con el tema claro por defecto, en vez de importar la versión oscura.
+- El navbar y los botones para continuar (Siguiente, Sin cambios) son fijos: quedan abajo desde el primer scroll, y los botones siempre encima del navbar.
 - En el prototipo los datos se guardan en `localStorage`, con las claves `mt2.perfil` y `mt2.dia.AAAA-MM-DD`. Al terminar el onboarding se borran los registros anteriores, para que el prototipo parta desde cero.
 - Tipografía: Geist y Geist Mono (Google Fonts). Los patrones se muestran como infografía: diferencia en puntos y barras con y sin la etiqueta.
