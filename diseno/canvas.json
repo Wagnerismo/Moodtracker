@@ -1,133 +1,136 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-19T23:05:00Z"
- },
- "title": "Moodtracker: onboarding, registro y estado",
- "launch": {
-  "view": "canvas"
- },
- "pages": [],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "1 · Splash y onboarding",
-   "is_interactive": true,
-   "radius": 40
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Ajustes.dc.html": {
+      "h": 1180,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "5 · Ajustes",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "AjustesClaro.dc.html": {
+      "h": 1180,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "5 · Ajustes (claro)",
+      "w": 390,
+      "x": 1880,
+      "y": 2020
+    },
+    "Historial.dc.html": {
+      "h": 1160,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "3 · Historial",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "HistorialClaro.dc.html": {
+      "h": 1160,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "3 · Historial (claro)",
+      "w": 390,
+      "x": 940,
+      "y": 2020
+    },
+    "Insights.dc.html": {
+      "h": 1780,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "4 · Análisis",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "InsightsClaro.dc.html": {
+      "h": 1780,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "4 · Análisis (claro)",
+      "w": 390,
+      "x": 1410,
+      "y": 2020
+    },
+    "Main.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "1 · Splash y onboarding",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "MainClaro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "1 · Splash y onboarding (claro)",
+      "w": 390,
+      "x": 0,
+      "y": 2020
+    },
+    "Registro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "2 · Registrar",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "RegistroClaro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 40,
+      "title": "2 · Registrar (claro)",
+      "w": 390,
+      "x": 470,
+      "y": 2020
+    }
   },
-  "Registro.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "2 · Registrar",
-   "is_interactive": true,
-   "radius": 40
+  "createdOnFiles": {
+    "at": "2026-12-19T23:05:00Z",
+    "v": 1
   },
-  "Historial.dc.html": {
-   "x": 940,
-   "y": 0,
-   "w": 390,
-   "h": 1160,
-   "title": "3 · Historial",
-   "is_interactive": true,
-   "radius": 40
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
   },
-  "Insights.dc.html": {
-   "x": 1410,
-   "y": 0,
-   "w": 390,
-   "h": 1780,
-   "title": "4 · Análisis",
-   "is_interactive": true,
-   "radius": 40
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Moodtracker · iteración 1 · modo oscuro",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Modo claro",
+      "w": 240,
+      "x": 0,
+      "y": 1860
+    }
   },
-  "Ajustes.dc.html": {
-   "x": 1880,
-   "y": 0,
-   "w": 390,
-   "h": 1180,
-   "title": "5 · Ajustes",
-   "is_interactive": true,
-   "radius": 40
-  },
-  "MainClaro.dc.html": {
-   "x": 0,
-   "y": 2020,
-   "w": 390,
-   "h": 844,
-   "title": "1 · Splash y onboarding (claro)",
-   "is_interactive": true,
-   "radius": 40
-  },
-  "RegistroClaro.dc.html": {
-   "x": 470,
-   "y": 2020,
-   "w": 390,
-   "h": 844,
-   "title": "2 · Registrar (claro)",
-   "is_interactive": true,
-   "radius": 40
-  },
-  "HistorialClaro.dc.html": {
-   "x": 940,
-   "y": 2020,
-   "w": 390,
-   "h": 1160,
-   "title": "3 · Historial (claro)",
-   "is_interactive": true,
-   "radius": 40
-  },
-  "InsightsClaro.dc.html": {
-   "x": 1410,
-   "y": 2020,
-   "w": 390,
-   "h": 1780,
-   "title": "4 · Análisis (claro)",
-   "is_interactive": true,
-   "radius": 40
-  },
-  "AjustesClaro.dc.html": {
-   "x": 1880,
-   "y": 2020,
-   "w": 390,
-   "h": 1180,
-   "title": "5 · Ajustes (claro)",
-   "is_interactive": true,
-   "radius": 40
-  }
- },
- "order": [
-  "Main.dc.html",
-  "Registro.dc.html",
-  "Historial.dc.html",
-  "Insights.dc.html",
-  "Ajustes.dc.html",
-  "MainClaro.dc.html",
-  "RegistroClaro.dc.html",
-  "HistorialClaro.dc.html",
-  "InsightsClaro.dc.html",
-  "AjustesClaro.dc.html"
- ],
- "notes": {
-  "t1": {
-   "x": 0,
-   "y": -260,
-   "text": "Moodtracker · iteración 1 · modo oscuro",
-   "kind": "title1",
-   "maxW": 2270
-  },
-  "t2": {
-   "x": 0,
-   "y": 1860,
-   "text": "Modo claro",
-   "kind": "title1",
-   "maxW": 2270
-  }
- },
- "designSystems": []
+  "order": [
+    "Main.dc.html",
+    "Registro.dc.html",
+    "Historial.dc.html",
+    "Insights.dc.html",
+    "Ajustes.dc.html",
+    "MainClaro.dc.html",
+    "RegistroClaro.dc.html",
+    "HistorialClaro.dc.html",
+    "InsightsClaro.dc.html",
+    "AjustesClaro.dc.html"
+  ],
+  "pages": [],
+  "title": "Moodtracker: onboarding, registro y estado"
 }
