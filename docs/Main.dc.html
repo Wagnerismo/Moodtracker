@@ -180,7 +180,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const __t = (this.state && this.state.tema) || (function(){try{var m=window.localStorage.getItem('mt.tema'),k=window.localStorage.getItem('mt.tema.k'),d=new Date(Date.now()-252e5),kk=d.toDateString()+(d.getHours()<12?'d':'n');if(k===kk&&(m==='claro'||m==='oscuro'))return m;}catch(e){}var h=new Date().getHours();return (h>=7&&h<19)?'claro':'oscuro';})(), __c = __t === 'claro' ? 'Claro' : '';
-    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=7', Historial: 'Historial' + __c + '.dc.html?v=7', Insights: 'Insights' + __c + '.dc.html?v=7', Ajustes: 'Ajustes' + __c + '.dc.html?v=7', Main: 'Main' + __c + '.dc.html?v=7' };
+    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=8', Historial: 'Historial' + __c + '.dc.html?v=8', Insights: 'Insights' + __c + '.dc.html?v=8', Ajustes: 'Ajustes' + __c + '.dc.html?v=8', Main: 'Main' + __c + '.dc.html?v=8' };
     const s = this.state, st = s.step;
     const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const item = (sel) => 'height: 36px; line-height: 36px; text-align: center; scroll-snap-align: center; font: ' + (sel ? '600 17px' : '500 16px') + ' Zen Kaku Gothic New, Geist, sans-serif; color: ' + (sel ? 'var(--fg)' : 'var(--muted)');
