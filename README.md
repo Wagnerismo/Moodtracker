@@ -38,4 +38,4 @@ Personas curiosas que miden cosas de su vida (sueño, pasos, hábitos) y quieren
 
 - Los archivos `.dc.html` son componentes del editor de diseño de Claude. Cargan un `support.js` que pertenece a ese editor y no está incluido aquí, así que no se ven tal cual si se abren en el navegador. Sirven como referencia exacta de la estructura, los textos, los estilos (las variables de color de `.t-oscuro` y `.t-claro`) y la lógica de cada pantalla.
 - En el prototipo los datos se guardan en `localStorage`, con las claves `mt2.perfil` y `mt2.dia.AAAA-MM-DD`. Al terminar el onboarding se borran los registros anteriores, para que el prototipo parta desde cero.
-- Tipografía: Geist y Geist Mono (Google Fonts). Los patrones usan Instrument Serif en cursiva para destacarlos.
+- Tipografía: Geist y Geist Mono (Google Fonts). Los patrones se muestran como infografía: diferencia en puntos y barras con y sin la etiqueta.

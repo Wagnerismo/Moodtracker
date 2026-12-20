@@ -9,7 +9,7 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 body{margin:0}
 .t-oscuro{--teal:#C9C9CC;--popbg:rgba(28,28,30,0.92);--bg:#0E0E0F;--fg:#F4F4F5;--fg2:#C9C9CC;--muted:#9B9BA0;--card:rgba(255,255,255,0.05);--g1:rgba(255,255,255,0.09);--g2:rgba(255,255,255,0.02);--lo:rgba(0,0,0,0.3);--chip:rgba(255,255,255,0.07);--nav:rgba(36,36,38,0.45);--gline:rgba(255,255,255,0.11);--hi:rgba(255,255,255,0.18);--gshadow:rgba(0,0,0,0.6);--line:rgba(255,255,255,0.09);--link:#F4F4F5;--accent:#E4E4E7;--track:#3A3A3D;--tagbg:rgba(255,255,255,0.08);--tagfg:#E4E4E7;--shadow:rgba(0,0,0,0.45);--scheme:dark;--glow1:rgba(255,255,255,0.10);--glow2:rgba(255,255,255,0.15);--glow3:rgba(255,255,255,0.07);--herobg:linear-gradient(140deg,#F4F4F5 0%,#C4C4C8 100%);--herofg:#111112;--herochip:rgba(17,17,18,0.88);--herochipfg:#F4F4F5;--iso-t1:#6A6A6F;--iso-t2:#44444A;--iso-l1:#34343A;--iso-l2:#232327;--iso-r1:#202024;--iso-r2:#141416;--iso-edge:rgba(255,255,255,0.55);--iso-d1:#141416;--iso-d2:#0A0A0B;--cow-top:#77777D;--cow-front:#55555B;--cow-side:#3C3C42;--cow-bot:#1E1E21;--cow-dark:#121214;--cow-edge:rgba(255,255,255,0.10);--cow-shadow:rgba(0,0,0,0.6);--iso-shadow:#000000;--iso-line:rgba(255,255,255,0.35)}
@@ -53,20 +53,35 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 <span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 14px; letter-spacing: 0.08em; color: var(--teal)">TUS PATRONES</span>
 <sc-if value="{{ hasPat }}" hint-placeholder-val="{{ false }}">
 <sc-for list="{{ pats }}" as="pt" hint-placeholder-count="3">
-<div style="display: flex; gap: 14px; align-items: flex-start; padding-top: 14px; border-top: 1px solid rgba(127,127,127,0.3)">
-<span style="font-size: 26px; font-weight: 700; line-height: 1; min-width: 56px">{{ pt.delta }}</span>
-<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 25px; font-weight: 400; line-height: 1.15; letter-spacing: -0.005em">{{ pt.txt }}</span><span style="font-size: 13px; font-weight: 500">{{ pt.meta }}</span></span>
+<div role="group" aria-label="{{ pt.txt }}" style="display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(127,127,127,0.3);">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; color: var(--teal)">{{ pt.name }}</span><span style="font-size: 14px; color: var(--muted)">{{ pt.dirTxt }}</span></span>
+<span style="display: flex; align-items: baseline; gap: 4px; flex-shrink: 0"><span style="font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.02em">{{ pt.delta }}</span><span style="font-size: 13px; font-weight: 600; color: var(--muted)">pts</span></span>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: 34px 1fr 44px; gap: 10px; align-items: center">
+<span style="font-size: 13px; color: var(--muted)">Con</span><span style="height: 10px; border-radius: 999px; background: rgba(127,127,127,0.2); overflow: hidden"><span style="display: block; height: 100%; width: {{ pt.ww }}; border-radius: 999px; background: var(--fg)"></span></span><span style="font-size: 14px; font-weight: 700; text-align: right">{{ pt.cw }}</span>
+<span style="font-size: 13px; color: var(--muted)">Sin</span><span style="height: 10px; border-radius: 999px; background: rgba(127,127,127,0.2); overflow: hidden"><span style="display: block; height: 100%; width: {{ pt.wo }}; border-radius: 999px; background: color-mix(in srgb, var(--fg) 40%, transparent)"></span></span><span style="font-size: 14px; font-weight: 700; text-align: right">{{ pt.co }}</span>
+</div>
+<span style="font-size: 12px; color: var(--muted)">{{ pt.meta }}</span>
 </div>
 </sc-for>
-<span style="font-size: 13px; font-weight: 500; line-height: 1.4">Son relaciones en tus datos, no causas. Tú decides qué significan.</span>
+<span style="font-size: 13px; color: var(--muted); line-height: 1.4">Son relaciones en tus datos, no causas. Tú decides qué significan.</span>
 </sc-if>
 <sc-if value="{{ noPat }}" hint-placeholder-val="{{ true }}">
 <span style="font-size: 22px; font-weight: 700; line-height: 1.2">{{ lockTitle }}</span>
 <span style="font-size: 15px; font-weight: 500; line-height: 1.4">{{ lockSub }}</span>
 <div role="img" aria-label="{{ progLbl }}" style="height: 8px; border-radius: 999px; background: rgba(127,127,127,0.3); overflow: hidden"><div style="height: 100%; width: {{ prog }}%; border-radius: 999px; background: var(--fg)"></div></div>
-<div style="border-radius: 18px; border: 1px dashed rgba(127,127,127,0.6); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
-<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em">ASÍ SE VERÁ</span>
-<span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 26px; font-weight: 400; line-height: 1.15; letter-spacing: -0.005em">«Los días que haces ejercicio, tu ánimo fue 2 puntos más alto.»</span>
+<span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; color: var(--muted); padding-top: 4px">ASÍ SE VERÁ</span>
+<div role="group" aria-label="Ejemplo: los días con ejercicio, el ánimo fue 2 puntos más alto" style="display: flex; flex-direction: column; gap: 10px; border-radius: 18px; border: 1px dashed rgba(127,127,127,0.6); padding: 14px;">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+<span style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-family: 'Geist Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; color: var(--teal)">EJERCICIO</span><span style="font-size: 14px; color: var(--muted)">Ánimo más alto</span></span>
+<span style="display: flex; align-items: baseline; gap: 4px; flex-shrink: 0"><span style="font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.02em">+2</span><span style="font-size: 13px; font-weight: 600; color: var(--muted)">pts</span></span>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: 34px 1fr 44px; gap: 10px; align-items: center">
+<span style="font-size: 13px; color: var(--muted)">Con</span><span style="height: 10px; border-radius: 999px; background: rgba(127,127,127,0.2); overflow: hidden"><span style="display: block; height: 100%; width: 70%; border-radius: 999px; background: var(--fg)"></span></span><span style="font-size: 14px; font-weight: 700; text-align: right">7/10</span>
+<span style="font-size: 13px; color: var(--muted)">Sin</span><span style="height: 10px; border-radius: 999px; background: rgba(127,127,127,0.2); overflow: hidden"><span style="display: block; height: 100%; width: 50%; border-radius: 999px; background: color-mix(in srgb, var(--fg) 40%, transparent)"></span></span><span style="font-size: 14px; font-weight: 700; text-align: right">5/10</span>
+</div>
+<span style="font-size: 12px; color: var(--muted)">Ánimo promedio de los días con y sin ejercicio</span>
 </div>
 </sc-if>
 </div>
@@ -146,7 +161,7 @@ class Component extends DCLogic {
     const mean = (x) => x.reduce((a, b) => a + b, 0) / x.length;
     const vt = (n) => { const r = rec[n], t = (r.tags || []).slice(); if (!t.includes('dormí bien') && !t.includes('dormí mal')) { const q = r.noSleep ? 1 : r.sleep; if (typeof q === 'number') { if (q <= 2) t.push('dormí mal'); else if (q >= 4) t.push('dormí bien'); } } const wd = dateOf(n).getDay(); if (wd === 0 || wd === 6) t.push('fin de semana'); return t; };
     const tagSet = [...new Set([].concat(...md.map(vt)))].filter((t) => t !== 'otro' && t !== 'ninguno');
-    const pats = tagSet.map((t) => { const wi = md.filter((n) => vt(n).includes(t)).map((n) => rec[n].mood), wo = md.filter((n) => !vt(n).includes(t)).map((n) => rec[n].mood); if (wi.length < 3 || wo.length < 3) return null; const d = mean(wi) - mean(wo); return Math.abs(d) < 1 ? null : { t, d, a: wi.length, b: wo.length }; }).filter(Boolean).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 3).map((x) => { const v = Math.abs(x.d).toFixed(1).replace('.', ',').replace(',0', ''); return { delta: (x.d > 0 ? '+' : '−') + v, txt: (x.t === 'fin de semana' ? 'Los fines de semana' : 'Los días que ' + (PH[x.t] || 'marcas «' + x.t + '»')) + ', tu ánimo fue ' + v + (v === '1' ? ' punto más ' : ' puntos más ') + (x.d > 0 ? 'alto.' : 'bajo.'), meta: x.a + ' días con, ' + x.b + ' sin' }; });
+    const pats = tagSet.map((t) => { const wi = md.filter((n) => vt(n).includes(t)).map((n) => rec[n].mood), wo = md.filter((n) => !vt(n).includes(t)).map((n) => rec[n].mood); if (wi.length < 3 || wo.length < 3) return null; const d = mean(wi) - mean(wo); return Math.abs(d) < 1 ? null : { t, d, a: wi.length, b: wo.length, mw: mean(wi), mo: mean(wo) }; }).filter(Boolean).sort((x, y) => Math.abs(y.d) - Math.abs(x.d)).slice(0, 3).map((x) => { const v = Math.abs(x.d).toFixed(1).replace('.', ',').replace(',0', ''); return { delta: (x.d > 0 ? '+' : '−') + v, txt: (x.t === 'fin de semana' ? 'Los fines de semana' : 'Los días que ' + (PH[x.t] || 'marcas ' + x.t)) + ', tu ánimo fue ' + v + (v === '1' ? ' punto más ' : ' puntos más ') + (x.d > 0 ? 'alto.' : 'bajo.'), meta: x.a + ' días con · ' + x.b + ' días sin', name: x.t.toUpperCase(), dirTxt: x.d > 0 ? 'Ánimo más alto' : 'Ánimo más bajo', cw: (Math.round(x.mw * 10) / 10).toString().replace('.', ',') + '/10', co: (Math.round(x.mo * 10) / 10).toString().replace('.', ',') + '/10', ww: Math.round(x.mw * 10) + '%', wo: Math.round(x.mo * 10) + '%' }; });
     const faltan = Math.max(0, 7 - md.length);
     const mon = (NOW.getDay() + 6) % 7;
     const w = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'].map((l, i) => { const n = 30 - mon + i; return [l, n >= 1 && n <= 30 && rec[n] && typeof rec[n].mood === 'number' ? rec[n].mood : 0]; });
