@@ -309,7 +309,7 @@ class Component extends DCLogic {
   }
   renderVals() {
     const __t = (this.state && this.state.tema) || (function(){try{var m=window.localStorage.getItem('mt.tema'),k=window.localStorage.getItem('mt.tema.k'),d=new Date(Date.now()-252e5),kk=d.toDateString()+(d.getHours()<12?'d':'n');if(k===kk&&(m==='claro'||m==='oscuro'))return m;}catch(e){}var h=new Date().getHours();return (h>=7&&h<19)?'claro':'oscuro';})(), __c = __t === 'claro' ? 'Claro' : '';
-    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=13', Historial: 'Historial' + __c + '.dc.html?v=13', Insights: 'Insights' + __c + '.dc.html?v=13', Ajustes: 'Ajustes' + __c + '.dc.html?v=13', Main: 'Main' + __c + '.dc.html?v=13' };
+    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=14', Historial: 'Historial' + __c + '.dc.html?v=14', Insights: 'Insights' + __c + '.dc.html?v=14', Ajustes: 'Ajustes' + __c + '.dc.html?v=14', Main: 'Main' + __c + '.dc.html?v=14' };
     const s = this.state, p = s.p;
     const scale = Array(10).fill(null);
     const hr = new Date().getHours(), night = hr >= 19 || hr < 5;
@@ -337,7 +337,7 @@ class Component extends DCLogic {
       en: [['Sin energía', 'closed', 'no', 'droop', 'z'], ['Poca', 'half', 'no', 'low', ''], ['Normal', 'open', 'no', 'no', ''], ['Buena', 'open', 'up', 'up', ''], ['Mucha', 'wide', 'up', 'run', 'mv']] };
     const __cow = (t, k, sel, sz) => { const d = __CS[k][t.n - 1], fx = d[4].split(' '), o = (x) => fx.includes(x) ? 1 : 0;
       return Object.assign(t, { lbl: d[0], aria: d[0], sz: sz || 40, eyes: __CE[d[1]], brow: __CB[d[2]], tf: __CT[d[3]], z: o('z'), mv: o('mv'), jt: o('jt'), ry: o('ry'), sq: o('sq'), wv: o('wv'), dr: o('dr'),
-        style: 'min-height: 92px; padding: 8px 2px 8px; border-radius: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; ' + (sel ? 'background: var(--fg); color: var(--bg); border: 2px solid var(--fg)' : 'background: var(--chip); color: var(--fg); border: 2px solid var(--line)') }); };
+        style: 'min-height: 92px; padding: 8px 2px 8px; border-radius: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; ' + (sel ? 'background: var(--rosa); color: #111112; border: 2px solid var(--rosa)' : 'background: var(--chip); color: var(--fg); border: 2px solid var(--line)') }); };
     const face = (v) => v <= 2 ? 2 : v <= 4 ? 4 : v <= 6 ? 0 : v <= 8 ? 1 : v === 9 ? 9 : 6;
     const hv = s.hov || null;
     const __msel = s.moodSel || s.mood || null;
