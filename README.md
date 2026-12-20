@@ -2,7 +2,7 @@
 
 App para el celular (iOS y Android) que sirve para registrar el ánimo cada día y descubrir qué se relaciona con él.
 
-Este repositorio guarda, por ahora, el **prototipo de diseño** (iteración 1). Es el plano de la app que hay que construir, no una app que funcione sola.
+Este repositorio guarda el **prototipo de diseño** (iteración 1) y la **app en React Native** construida a partir de él.
 
 ## Usuario objetivo
 
@@ -27,6 +27,10 @@ Personas curiosas que miden cosas de su vida (sueño, pasos, hábitos) y quieren
 La carpeta `docs/` tiene el prototipo exportado y navegable, con las cinco pantallas en modo oscuro y en modo claro. `index.html` abre la bienvenida.
 
 Link (una vez activado GitHub Pages desde `main` → `/docs`): https://wagnerismo.github.io/Moodtracker/
+
+## App en React Native (`app/`)
+
+La app real está en la carpeta `app/`, hecha con React Native y Expo. Ver `app/README.md`. Su versión web queda en `docs/app/`, y con GitHub Pages activo se abre en https://wagnerismo.github.io/Moodtracker/app/
 
 ## Pantallas (`diseno/`)
 
