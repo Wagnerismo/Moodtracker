@@ -147,6 +147,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 </div>
 </sc-for>
 </div>
+<div aria-hidden="true" style="position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; height: 112px; background: var(--bg); border-top: 1px solid var(--line)"></div>
 <nav aria-label="Secciones" style="position: fixed; z-index: 30; left: 195px; bottom: 34px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: var(--nav); border: 1px solid var(--gline); box-shadow: inset 0 1px 0 var(--hi), inset 0 -1px 0 var(--lo), 0 18px 40px -10px var(--shadow); backdrop-filter: blur(40px) saturate(180%); -webkit-backdrop-filter: blur(40px) saturate(180%)">
 <a href="{{ L.Registrar }}" aria-label="Registrar" style="width: 48px; height: 48px; border-radius: 999px; color: var(--fg2); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></svg></a>
 <a href="{{ L.Historial }}" aria-label="Historial" style="width: 48px; height: 48px; border-radius: 999px; color: var(--fg2); display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 256 256" fill="currentColor"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg></a>
@@ -165,7 +166,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 class Component extends DCLogic {
   renderVals() {
     const __t = (this.state && this.state.tema) || (function(){try{var m=window.localStorage.getItem('mt.tema'),k=window.localStorage.getItem('mt.tema.k'),d=new Date(Date.now()-252e5),kk=d.toDateString()+(d.getHours()<12?'d':'n');if(k===kk&&(m==='claro'||m==='oscuro'))return m;}catch(e){}var h=new Date().getHours();return (h>=7&&h<19)?'claro':'oscuro';})(), __c = __t === 'claro' ? 'Claro' : '';
-    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=12', Historial: 'Historial' + __c + '.dc.html?v=12', Insights: 'Insights' + __c + '.dc.html?v=12', Ajustes: 'Ajustes' + __c + '.dc.html?v=12', Main: 'Main' + __c + '.dc.html?v=12' };
+    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=13', Historial: 'Historial' + __c + '.dc.html?v=13', Insights: 'Insights' + __c + '.dc.html?v=13', Ajustes: 'Ajustes' + __c + '.dc.html?v=13', Main: 'Main' + __c + '.dc.html?v=13' };
     const load = (k) => { try { return JSON.parse(window.localStorage.getItem('mt2.dia.' + k) || 'null'); } catch (e) { return null; } };
     const demo = {};
     const NOW = new Date(), dateOf = (n) => new Date(NOW.getFullYear(), NOW.getMonth(), NOW.getDate() - 30 + n);
