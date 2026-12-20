@@ -10,7 +10,7 @@ Personas curiosas que miden cosas de su vida (sueño, pasos, hábitos) y quieren
 
 ## Funcionalidad principal
 
-1. **Registro en un toque**: el ánimo, en una escala del 1 al 10, es lo único obligatorio. Las etiquetas rápidas son opcionales ("dormí bien", "dormí mal", "ejercicio", "cafeína", "alcohol", "vida social", "trabajo", "aire libre"). En "Más detalles" se pueden anotar la energía, el sueño, qué tan tranquilo estuvo el día, las emociones, lo que influyó en el día, una nota y la intimidad. Todo eso se puede omitir.
+1. **Registro en un toque**: el ánimo, en una escala del 1 al 10, es lo único obligatorio. Las etiquetas rápidas son opcionales ("dormí bien", "dormí mal", "ejercicio", "cafeína", "alcohol", "vida social", "trabajo", "aire libre"). En "Más detalles" se pueden anotar la energía, el sueño, qué tan tranquilo o tenso estuvo el día (1 = muy tranquilo, 5 = muy tenso), las emociones, lo que influyó en el día, una nota y la intimidad. Todo eso se puede omitir.
 2. **Patrones (el "ajá")**: con 7 días registrados, la app compara el ánimo promedio de los días que tienen una etiqueta con el de los días que no la tienen. Para eso necesita al menos 3 días con la etiqueta y 3 sin ella, y una diferencia de 1 punto o más. También usa la calidad del sueño y compara los fines de semana con el resto de la semana.
 3. **Cierre del día**: desde las 19:00 aparece "Buenas noches." junto con la racha de días seguidos y los días que faltan para el primer patrón.
 
