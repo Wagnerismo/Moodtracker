@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Moodtracker: splash y onboarding</title>
 <script src="./support.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=390, viewport-fit=cover">
 <meta name="theme-color" content="#0E0E0F">
 <style>html,body{background:#0E0E0F;margin:0;overflow-x:hidden;-webkit-text-size-adjust:100%}</style>
-<script id="mt-fit">(function(){function f(){var w=Math.min(document.documentElement.clientWidth||window.innerWidth,560);document.documentElement.style.zoom=(w/390).toFixed(4)}f();addEventListener("resize",f);addEventListener("orientationchange",f)})()</script>
+
 </head>
 <body>
 <x-dc>
@@ -42,7 +42,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--fg);outline-offs
 button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 </style>
 </helmet>
-<div class="{{ themeClass }}" onMouseMove="{{ __move }}" onMouseLeave="{{ __leave }}" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--fg); font-family: Geist, system-ui, sans-serif; background: var(--bg)">
+<div class="{{ themeClass }}" onMouseMove="{{ __move }}" onMouseLeave="{{ __leave }}" style="width: 390px; height: 100vh; height: 100dvh; min-height: 560px; box-sizing: border-box; position: relative; overflow: hidden; color: var(--fg); font-family: Geist, system-ui, sans-serif; background: var(--bg)">
 <div aria-hidden="true" style="position: absolute; inset: -40px; pointer-events: none; transform: translate3d({{ __px }}px, {{ __py }}px, 0); transition: transform 0.8s ease-out">
 <div class="mt-b1" style="position: absolute; left: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, var(--glow1), transparent 65%)"></div>
 <div class="mt-b2" style="position: absolute; right: -140px; top: -120px; width: 440px; height: 440px; border-radius: 50%; background: radial-gradient(circle, var(--glow2), transparent 65%)"></div>
