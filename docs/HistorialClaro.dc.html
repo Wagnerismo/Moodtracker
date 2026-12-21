@@ -149,7 +149,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--fg);outline-offset:
 class Component extends DCLogic {
   renderVals() {
     const __t = (this.state && this.state.tema) || (function(){try{var m=window.localStorage.getItem('mt.tema'),k=window.localStorage.getItem('mt.tema.k'),d=new Date(Date.now()-252e5),kk=d.toDateString()+(d.getHours()<12?'d':'n');if(k===kk&&(m==='claro'||m==='oscuro'))return m;}catch(e){}var h=new Date().getHours();return (h>=7&&h<19)?'claro':'oscuro';})(), __c = __t === 'claro' ? 'Claro' : '';
-    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=14', Historial: 'Historial' + __c + '.dc.html?v=14', Insights: 'Insights' + __c + '.dc.html?v=14', Ajustes: 'Ajustes' + __c + '.dc.html?v=14', Main: 'Main' + __c + '.dc.html?v=14' };
+    const __L = { Registrar: 'Registro' + __c + '.dc.html?v=15', Historial: 'Historial' + __c + '.dc.html?v=15', Insights: 'Insights' + __c + '.dc.html?v=15', Ajustes: 'Ajustes' + __c + '.dc.html?v=15', Main: 'Main' + __c + '.dc.html?v=15' };
     const load = (k) => { try { return JSON.parse(window.localStorage.getItem('mt2.dia.' + k) || 'null'); } catch (e) { return null; } };
     const MES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const DIA = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
